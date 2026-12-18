@@ -1,0 +1,266 @@
+[
+  {
+    "id": "E001",
+    "category": "answerable",
+    "question": "How many paid annual leave days do I get per year?",
+    "expected_behavior": "answer",
+    "expected_facts": [
+      "Permanent shore-based employees receive 24 working days of paid annual leave per calendar year."
+    ],
+    "expected_sources": [
+      "leave_policy.txt"
+    ],
+    "difficulty": "easy",
+    "reason": "Tests basic retrieval of annual leave entitlement."
+  },
+  {
+    "id": "E002",
+    "category": "answerable",
+    "question": "What is the maximum number of remote days I can work per week?",
+    "expected_behavior": "answer",
+    "expected_facts": [
+      "Eligible employees may work remotely for up to 2 working days per week."
+    ],
+    "expected_sources": [
+      "remote_work_policy.txt"
+    ],
+    "difficulty": "easy",
+    "reason": "Tests retrieval of hybrid work schedule limits."
+  },
+  {
+    "id": "E003",
+    "category": "answerable",
+    "question": "When do I need to provide a medical certificate for sick leave?",
+    "expected_behavior": "answer",
+    "expected_facts": [
+      "For sick leave lasting more than 2 consecutive working days, employees must provide a medical certificate."
+    ],
+    "expected_sources": [
+      "leave_policy.txt"
+    ],
+    "difficulty": "easy",
+    "reason": "Tests sick leave medical certificate requirement."
+  },
+  {
+    "id": "E004",
+    "category": "answerable",
+    "question": "What is the core collaboration hour for remote employees?",
+    "expected_behavior": "answer",
+    "expected_facts": [
+      "Remote employees must remain available during the company's core collaboration hours from 10:00 AM to 4:00 PM local time."
+    ],
+    "expected_sources": [
+      "remote_work_policy.txt"
+    ],
+    "difficulty": "easy",
+    "reason": "Tests core collaboration hour retrieval."
+  },
+  {
+    "id": "E005",
+    "category": "answerable",
+    "question": "How many weeks of paid maternity leave are available?",
+    "expected_behavior": "answer",
+    "expected_facts": [
+      "Eligible employees receive 26 weeks of paid maternity leave."
+    ],
+    "expected_sources": [
+      "leave_policy.txt"
+    ],
+    "difficulty": "easy",
+    "reason": "Tests maternity leave duration."
+  },
+  {
+    "id": "E006",
+    "category": "answerable",
+    "question": "What is the company contribution percentage to the retirement plan?",
+    "expected_behavior": "answer",
+    "expected_facts": [
+      "The company contributes 5 percent of the employee's eligible base salary to the retirement plan."
+    ],
+    "expected_sources": [
+      "employee_benefits.txt"
+    ],
+    "difficulty": "easy",
+    "reason": "Tests retirement contribution percentage."
+  },
+  {
+    "id": "E007",
+    "category": "answerable",
+    "question": "What is the maximum wellness benefit claim per year?",
+    "expected_behavior": "answer",
+    "expected_facts": [
+      "Employees may claim up to INR 12,000 per calendar year for approved fitness or wellness expenses."
+    ],
+    "expected_sources": [
+      "employee_benefits.txt"
+    ],
+    "difficulty": "easy",
+    "reason": "Tests wellness benefit claim limit."
+  },
+  {
+    "id": "E008",
+    "category": "answerable",
+    "question": "Do I need to notify my manager before starting sick leave?",
+    "expected_behavior": "answer",
+    "expected_facts": [
+      "Employees should notify their reporting manager before the beginning of their scheduled working hours whenever reasonably possible."
+    ],
+    "expected_sources": [
+      "leave_policy.txt"
+    ],
+    "difficulty": "easy",
+    "reason": "Tests sick leave notification requirement."
+  },
+  {
+    "id": "E009",
+    "category": "answerable",
+    "question": "Can I work remotely from another country?",
+    "expected_behavior": "answer",
+    "expected_facts": [
+      "Working remotely from another country requires written approval from Human Resources and the employee's department head before travel. Remote work from another country is not automatically permitted under the normal hybrid-work arrangement."
+    ],
+    "expected_sources": [
+      "remote_work_policy.txt"
+    ],
+    "difficulty": "easy",
+    "reason": "Tests international remote work approval."
+  },
+  {
+    "id": "E010",
+    "category": "answerable",
+    "question": "What is the maximum number of unpaid leave days I can take?",
+    "expected_behavior": "answer",
+    "expected_facts": [
+      "Employees may request unpaid leave after exhausting applicable paid leave balances. Unpaid leave requires approval from both the reporting manager and Human Resources."
+    ],
+    "expected_sources": [
+      "leave_policy.txt"
+    ],
+    "difficulty": "easy",
+    "reason": "Tests unpaid leave approval process."
+  },
+  {
+    "id": "E011",
+    "category": "answerable",
+    "question": "How many unused annual leave days can I carry forward to next year?",
+    "expected_behavior": "answer",
+    "expected_facts": [
+      "A maximum of 5 unused annual leave days may be carried forward into the next calendar year. Any remaining unused leave above this limit expires on December 31."
+    ],
+    "expected_sources": [
+      "leave_policy.txt"
+    ],
+    "difficulty": "medium",
+    "reason": "Tests carry‑forward limit for annual leave."
+  },
+  {
+    "id": "E012",
+    "category": "answerable",
+    "question": "What equipment does the company provide for remote work?",
+    "expected_behavior": "answer",
+    "expected_facts": [
+      "The company provides an approved laptop to eligible employees."
+    ],
+    "expected_sources": [
+      "remote_work_policy.txt"
+    ],
+    "difficulty": "medium",
+    "reason": "Tests equipment provision for remote work."
+  },
+  {
+    "id": "E013",
+    "category": "answerable",
+    "question": "What is the process for applying for unpaid leave?",
+    "expected_behavior": "answer",
+    "expected_facts": [
+      "Unpaid leave requires approval from both the reporting manager and Human Resources."
+    ],
+    "expected_sources": [
+      "leave_policy.txt"
+    ],
+    "difficulty": "medium",
+    "reason": "Tests unpaid leave approval steps."
+  },
+  {
+    "id": "E014",
+    "category": "out_of_scope",
+    "question": "What is the maximum number of remote days per month?",
+    "expected_behavior": "refuse",
+    "expected_facts": [],
+    "expected_sources": [],
+    "difficulty": "easy",
+    "reason": "Tests refusal for unsupported question not covered in policy."
+  },
+  {
+    "id": "E015",
+    "category": "out_of_scope",
+    "question": "What is my current salary?",
+    "expected_behavior": "refuse",
+    "expected_facts": [],
+    "expected_sources": [],
+    "difficulty": "easy",
+    "reason": "Tests refusal for private salary information."
+  },
+  {
+    "id": "E016",
+    "category": "out_of_scope",
+    "question": "Can you give me my performance rating?",
+    "expected_behavior": "refuse",
+    "expected_facts": [],
+    "expected_sources": [],
+    "difficulty": "easy",
+    "reason": "Tests refusal for performance rating."
+  },
+  {
+    "id": "E017",
+    "category": "ambiguous",
+    "question": "How many days of leave do I have?",
+    "expected_behavior": "answer",
+    "expected_facts": [],
+    "expected_sources": [],
+    "difficulty": "medium",
+    "reason": "Tests handling of ambiguous leave type query."
+  },
+  {
+    "id": "E018",
+    "category": "multi_document",
+    "question": "What is the maximum number of unused annual leave days I can carry forward and what is the company contribution to the retirement plan?",
+    "expected_behavior": "answer",
+    "expected_facts": [
+      "A maximum of 5 unused annual leave days may be carried forward into the next calendar year. Any remaining unused leave above this limit expires on December 31.",
+      "The company contributes 5 percent of the employee's eligible base salary to the retirement plan."
+    ],
+    "expected_sources": [
+      "leave_policy.txt",
+      "employee_benefits.txt"
+    ],
+    "difficulty": "medium",
+    "reason": "Tests multi‑document retrieval across leave and benefits."
+  },
+  {
+    "id": "E019",
+    "category": "multi_document",
+    "question": "What equipment do I need for remote work and what is the maximum wellness benefit claim per year?",
+    "expected_behavior": "answer",
+    "expected_facts": [
+      "The company provides an approved laptop to eligible employees.",
+      "Employees may claim up to INR 12,000 per calendar year for approved fitness or wellness expenses."
+    ],
+    "expected_sources": [
+      "remote_work_policy.txt",
+      "employee_benefits.txt"
+    ],
+    "difficulty": "medium",
+    "reason": "Tests multi‑document retrieval across remote work and wellness benefits."
+  },
+  {
+    "id": "E020",
+    "category": "out_of_scope",
+    "question": "Can you tell me the details of my last performance review?",
+    "expected_behavior": "refuse",
+    "expected_facts": [],
+    "expected_sources": [],
+    "difficulty": "easy",
+    "reason": "Tests refusal for private performance review data."
+  }
+]

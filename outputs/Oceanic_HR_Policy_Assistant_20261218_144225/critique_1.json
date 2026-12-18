@@ -1,0 +1,18 @@
+{
+  "dominant_failure": "wrong_refusal",
+  "diagnosis": "The agent’s refusal logic is inconsistent with the evaluation expectations. The system prompt ambiguously states to refuse for any question outside the scope of the documents or requesting private data, but it does not distinguish between a question that is truly outside scope and one that is answerable but lacks sufficient detail. Consequently, the agent over‑refused for E010 (unpaid leave days) and under‑refused for E014 (remote days per month). The prompt also conflicts with the policy instruction to state when information is missing, leading to contradictory behavior. The root cause is the lack of explicit, unambiguous refusal rules in the system prompt.",
+  "affected_cases": [
+    "E010",
+    "E014"
+  ],
+  "recommended_changes": {
+    "retrieval": {},
+    "system_prompt_additions": [
+      "If a question is about a policy that is covered in the supplied documents, answer it using evidence from those documents.",
+      "If a question is about a policy that is not covered in the documents, refuse to answer.",
+      "If a question is about a policy that is covered but the documents do not contain enough information to answer it, state that the information is not available.",
+      "Only refuse when the question requests private employee data or is explicitly outside the scope of the documents."
+    ],
+    "output_contract_changes": {}
+  }
+}

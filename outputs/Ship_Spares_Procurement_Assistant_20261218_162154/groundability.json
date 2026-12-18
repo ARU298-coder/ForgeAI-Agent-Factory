@@ -1,0 +1,24 @@
+{
+  "groundable": true,
+  "coverage_score": 88,
+  "supported_topics": [
+    "Catalogue search by part ID or name",
+    "Low‑stock flag (stock < 10)",
+    "Safety‑critical flag (Emergency Bilge Pump, Fire Detection Sensor)",
+    "Estimated order cost calculation (quantity × unit price)",
+    "Approval level determination based on total order value",
+    "Emergency procurement guidance for safety‑critical items",
+    "Refusal responses for unsupported requests",
+    "Presentation of catalogue prices as estimates, not confirmed quotations"
+  ],
+  "unsupported_topics": [
+    "Comparison of lead times across multiple approved suppliers for the same part"
+  ],
+  "warnings": [
+    "The catalogue contains only one supplier per part, so a comparison of lead times among multiple suppliers cannot be performed."
+  ],
+  "recommendations": [
+    "Add catalogue entries that list multiple approved suppliers for the same part to enable lead‑time comparison.",
+    "Include explicit lead‑time ranges or multiple supplier options in future documents to fully support the comparison requirement."
+  ]
+}

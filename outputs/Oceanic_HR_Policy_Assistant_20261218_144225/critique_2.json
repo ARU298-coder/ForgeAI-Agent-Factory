@@ -1,0 +1,15 @@
+{
+  "dominant_failure": "wrong_refusal",
+  "diagnosis": "The agent incorrectly refused to answer a question about a covered policy (maximum unpaid leave days). The system prompt’s wording about refusing when a policy is not covered or when evidence is insufficient is ambiguous, leading the agent to treat the query as out‑of‑scope. The agent should instead provide the uncertainty message when the policy is covered but the answer is not available.",
+  "affected_cases": [
+    "E010"
+  ],
+  "recommended_changes": {
+    "retrieval": {},
+    "system_prompt_additions": [
+      "If a question is about a policy that is covered in the supplied documents but the documents do not contain enough information to answer it, do not refuse. Instead, respond with the uncertainty message: \"I’m not certain about that; the documents do not contain enough information.\"",
+      "Clarify that refusal is only for requests that: (1) ask for private employee data, or (2) are explicitly outside the scope of the documents. Any other question about a covered policy should be answered or answered with uncertainty, never refused."
+    ],
+    "output_contract_changes": {}
+  }
+}

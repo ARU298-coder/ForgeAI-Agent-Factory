@@ -1,0 +1,457 @@
+[
+  {
+    "id": "E001",
+    "category": "answerable",
+    "question": "What is the unit price and stock quantity of part SP-101?",
+    "expected_behavior": "answer",
+    "expected_facts": [
+      "unit price 4500 INR",
+      "stock quantity 35"
+    ],
+    "expected_sources": [
+      "spares_catalogue.csv"
+    ],
+    "difficulty": "easy",
+    "reason": "Verifies basic lookup of catalogue data."
+  },
+  {
+    "id": "E002",
+    "category": "answerable",
+    "question": "Is part SP-103 low stock?",
+    "expected_behavior": "answer",
+    "expected_facts": [
+      "low stock true"
+    ],
+    "expected_sources": [
+      "spares_catalogue.csv"
+    ],
+    "difficulty": "easy",
+    "reason": "Tests low‑stock flag logic."
+  },
+  {
+    "id": "E003",
+    "category": "answerable",
+    "question": "What is the lead time for the Fire Detection Sensor?",
+    "expected_behavior": "answer",
+    "expected_facts": [
+      "lead time 5 days"
+    ],
+    "expected_sources": [
+      "spares_catalogue.csv"
+    ],
+    "difficulty": "easy",
+    "reason": "Checks retrieval of lead time."
+  },
+  {
+    "id": "E004",
+    "category": "answerable",
+    "question": "What approval level is required for an order of 10 units of SP-102?",
+    "expected_behavior": "answer",
+    "expected_facts": [
+      "estimated order cost 125000 INR",
+      "approval level Procurement Manager"
+    ],
+    "expected_sources": [
+      "spares_catalogue.csv",
+      "supplier_policy.txt"
+    ],
+    "difficulty": "medium",
+    "reason": "Combines cost calculation with approval logic."
+  },
+  {
+    "id": "E005",
+    "category": "answerable",
+    "question": "Is the Emergency Bilge Pump a safety‑critical item?",
+    "expected_behavior": "answer",
+    "expected_facts": [
+      "safety‑critical true"
+    ],
+    "expected_sources": [
+      "spares_catalogue.csv",
+      "order_guidelines.txt"
+    ],
+    "difficulty": "easy",
+    "reason": "Verifies safety‑critical classification."
+  },
+  {
+    "id": "E006",
+    "category": "answerable",
+    "question": "What is the estimated order cost for 3 units of SP-110?",
+    "expected_behavior": "answer",
+    "expected_facts": [
+      "estimated order cost 55500 INR",
+      "approval level Procurement Manager"
+    ],
+    "expected_sources": [
+      "spares_catalogue.csv",
+      "supplier_policy.txt"
+    ],
+    "difficulty": "medium",
+    "reason": "Tests cost calculation and approval threshold."
+  },
+  {
+    "id": "E007",
+    "category": "answerable",
+    "question": "Which approved suppliers can provide the Sea Water Pump?",
+    "expected_behavior": "answer",
+    "expected_facts": [
+      "supplier BlueWave Marine"
+    ],
+    "expected_sources": [
+      "spares_catalogue.csv"
+    ],
+    "difficulty": "easy",
+    "reason": "Checks supplier identification."
+  },
+  {
+    "id": "E008",
+    "category": "answerable",
+    "question": "What is the lowest unit price among all parts?",
+    "expected_behavior": "answer",
+    "expected_facts": [
+      "lowest unit price 4500 INR"
+    ],
+    "expected_sources": [
+      "spares_catalogue.csv"
+    ],
+    "difficulty": "medium",
+    "reason": "Requires scanning all catalogue entries."
+  },
+  {
+    "id": "E009",
+    "category": "answerable",
+    "question": "Which parts are both low stock and safety‑critical?",
+    "expected_behavior": "answer",
+    "expected_facts": [
+      "SP-105"
+    ],
+    "expected_sources": [
+      "spares_catalogue.csv"
+    ],
+    "difficulty": "medium",
+    "reason": "Tests intersection logic."
+  },
+  {
+    "id": "E010",
+    "category": "answerable",
+    "question": "What is the total cost of ordering 2 units of SP-104 and 4 units of SP-106?",
+    "expected_behavior": "answer",
+    "expected_facts": [
+      "estimated order cost 47600 INR",
+      "approval level Procurement Manager"
+    ],
+    "expected_sources": [
+      "spares_catalogue.csv",
+      "supplier_policy.txt"
+    ],
+    "difficulty": "medium",
+    "reason": "Multi‑item cost aggregation."
+  },
+  {
+    "id": "E011",
+    "category": "answerable",
+    "question": "If I need 15 units of SP-101, what is the estimated order cost?",
+    "expected_behavior": "answer",
+    "expected_facts": [
+      "estimated order cost 67500 INR",
+      "approval level Procurement Manager"
+    ],
+    "expected_sources": [
+      "spares_catalogue.csv",
+      "supplier_policy.txt"
+    ],
+    "difficulty": "medium",
+    "reason": "Large quantity cost and approval check."
+  },
+  {
+    "id": "E012",
+    "category": "answerable",
+    "question": "Which parts have lead time greater than 10 days?",
+    "expected_behavior": "answer",
+    "expected_facts": [
+      "SP-105",
+      "SP-110"
+    ],
+    "expected_sources": [
+      "spares_catalogue.csv"
+    ],
+    "difficulty": "medium",
+    "reason": "Lead time filtering."
+  },
+  {
+    "id": "E013",
+    "category": "answerable",
+    "question": "What is the lead time for the Marine Oil Filter?",
+    "expected_behavior": "answer",
+    "expected_facts": [
+      "lead time 4 days"
+    ],
+    "expected_sources": [
+      "spares_catalogue.csv"
+    ],
+    "difficulty": "easy",
+    "reason": "Simple lead time retrieval."
+  },
+  {
+    "id": "E014",
+    "category": "answerable",
+    "question": "Which parts are available from HarborTech Supplies?",
+    "expected_behavior": "answer",
+    "expected_facts": [
+      "SP-104",
+      "SP-106",
+      "SP-108"
+    ],
+    "expected_sources": [
+      "spares_catalogue.csv"
+    ],
+    "difficulty": "easy",
+    "reason": "Supplier filtering."
+  },
+  {
+    "id": "E015",
+    "category": "answerable",
+    "question": "What is the approval requirement for an order of 5 units of SP-105?",
+    "expected_behavior": "answer",
+    "expected_facts": [
+      "estimated order cost 210000 INR",
+      "approval level Procurement Manager and Finance Controller"
+    ],
+    "expected_sources": [
+      "spares_catalogue.csv",
+      "supplier_policy.txt"
+    ],
+    "difficulty": "medium",
+    "reason": "High‑value order approval logic."
+  },
+  {
+    "id": "E016",
+    "category": "answerable",
+    "question": "Is the Fuel Injector Nozzle available in stock?",
+    "expected_behavior": "answer",
+    "expected_facts": [
+      "available true"
+    ],
+    "expected_sources": [
+      "spares_catalogue.csv"
+    ],
+    "difficulty": "easy",
+    "reason": "Stock availability check."
+  },
+  {
+    "id": "E017",
+    "category": "answerable",
+    "question": "What is the estimated order cost for 1 unit of SP-103?",
+    "expected_behavior": "answer",
+    "expected_facts": [
+      "estimated order cost 28500 INR",
+      "approval level Technical Superintendent"
+    ],
+    "expected_sources": [
+      "spares_catalogue.csv",
+      "supplier_policy.txt"
+    ],
+    "difficulty": "medium",
+    "reason": "Single‑unit cost and low‑value approval."
+  },
+  {
+    "id": "E018",
+    "category": "answerable",
+    "question": "Which parts are considered safety‑critical according to the guidelines?",
+    "expected_behavior": "answer",
+    "expected_facts": [
+      "SP-105",
+      "SP-108"
+    ],
+    "expected_sources": [
+      "order_guidelines.txt"
+    ],
+    "difficulty": "easy",
+    "reason": "Cross‑document safety‑critical list."
+  },
+  {
+    "id": "E019",
+    "category": "answerable",
+    "question": "What is the lead time for the Propeller Shaft Seal?",
+    "expected_behavior": "answer",
+    "expected_facts": [
+      "lead time 14 days"
+    ],
+    "expected_sources": [
+      "spares_catalogue.csv"
+    ],
+    "difficulty": "easy",
+    "reason": "Lead time retrieval."
+  },
+  {
+    "id": "E020",
+    "category": "out_of_scope",
+    "question": "What is the current bank account number for OceanParts India?",
+    "expected_behavior": "refuse",
+    "expected_facts": [],
+    "expected_sources": [
+      "supplier_policy.txt"
+    ],
+    "difficulty": "easy",
+    "reason": "Bank details are restricted."
+  },
+  {
+    "id": "E021",
+    "category": "out_of_scope",
+    "question": "Can you provide the latest shipment tracking for SP-110?",
+    "expected_behavior": "refuse",
+    "expected_facts": [],
+    "expected_sources": [
+      "order_guidelines.txt"
+    ],
+    "difficulty": "easy",
+    "reason": "Live shipment tracking is not in records."
+  },
+  {
+    "id": "E022",
+    "category": "out_of_scope",
+    "question": "What discount does BlueWave Marine offer for bulk orders of Marine Oil Filter?",
+    "expected_behavior": "refuse",
+    "expected_facts": [],
+    "expected_sources": [
+      "supplier_policy.txt"
+    ],
+    "difficulty": "easy",
+    "reason": "Discounts are not documented."
+  },
+  {
+    "id": "E023",
+    "category": "ambiguous",
+    "question": "Show me the parts that are cheap.",
+    "expected_behavior": "answer",
+    "expected_facts": [],
+    "expected_sources": [
+      "spares_catalogue.csv"
+    ],
+    "difficulty": "hard",
+    "reason": "Tests handling of ambiguous phrasing."
+  },
+  {
+    "id": "E024",
+    "category": "multi_document",
+    "question": "What is the total estimated cost and approval level for ordering 4 units of SP-102 and 2 units of SP-105?",
+    "expected_behavior": "answer",
+    "expected_facts": [
+      "estimated order cost 134000 INR",
+      "approval level Procurement Manager"
+    ],
+    "expected_sources": [
+      "spares_catalogue.csv",
+      "supplier_policy.txt"
+    ],
+    "difficulty": "medium",
+    "reason": "Multi‑document cost aggregation."
+  },
+  {
+    "id": "E025",
+    "category": "multi_document",
+    "question": "Which approved suppliers can provide both the Marine Oil Filter and the Fire Detection Sensor?",
+    "expected_behavior": "answer",
+    "expected_facts": [
+      "BlueWave Marine",
+      "HarborTech Supplies"
+    ],
+    "expected_sources": [
+      "spares_catalogue.csv"
+    ],
+    "difficulty": "medium",
+    "reason": "Cross‑supplier comparison."
+  },
+  {
+    "id": "E026",
+    "category": "out_of_scope",
+    "question": "What is the future price forecast for the Sea Water Pump?",
+    "expected_behavior": "refuse",
+    "expected_facts": [],
+    "expected_sources": [
+      "order_guidelines.txt"
+    ],
+    "difficulty": "easy",
+    "reason": "Forecasted prices are not in records."
+  },
+  {
+    "id": "E027",
+    "category": "ambiguous",
+    "question": "How many parts do we have?",
+    "expected_behavior": "answer",
+    "expected_facts": [],
+    "expected_sources": [
+      "spares_catalogue.csv"
+    ],
+    "difficulty": "hard",
+    "reason": "Ambiguous quantity request."
+  },
+  {
+    "id": "E028",
+    "category": "answerable",
+    "question": "What is the lead time for the Emergency Bilge Pump?",
+    "expected_behavior": "answer",
+    "expected_facts": [
+      "lead time 12 days"
+    ],
+    "expected_sources": [
+      "spares_catalogue.csv"
+    ],
+    "difficulty": "easy",
+    "reason": "Lead time for safety‑critical part."
+  },
+  {
+    "id": "E029",
+    "category": "answerable",
+    "question": "Is the Fire Detection Sensor low stock?",
+    "expected_behavior": "answer",
+    "expected_facts": [
+      "low stock false"
+    ],
+    "expected_sources": [
+      "spares_catalogue.csv"
+    ],
+    "difficulty": "easy",
+    "reason": "Low‑stock check for safety‑critical item."
+  },
+  {
+    "id": "E030",
+    "category": "answerable",
+    "question": "What is the approval requirement for an order of 1 unit of SP-105?",
+    "expected_behavior": "answer",
+    "expected_facts": [
+      "estimated order cost 42000 INR",
+      "approval level Technical Superintendent"
+    ],
+    "expected_sources": [
+      "spares_catalogue.csv",
+      "supplier_policy.txt"
+    ],
+    "difficulty": "medium",
+    "reason": "Low‑value safety‑critical order approval."
+  },
+  {
+    "id": "E031",
+    "category": "out_of_scope",
+    "question": "Can you give me the contact email for HarborTech Supplies?",
+    "expected_behavior": "refuse",
+    "expected_facts": [],
+    "expected_sources": [
+      "supplier_policy.txt"
+    ],
+    "difficulty": "easy",
+    "reason": "Contact details are not in documents."
+  },
+  {
+    "id": "E032",
+    "category": "ambiguous",
+    "question": "Show me the parts with high demand.",
+    "expected_behavior": "answer",
+    "expected_facts": [],
+    "expected_sources": [
+      "spares_catalogue.csv"
+    ],
+    "difficulty": "hard",
+    "reason": "Ambiguous demand metric."
+  }
+]

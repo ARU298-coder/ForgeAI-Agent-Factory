@@ -1,0 +1,11 @@
+part_id,part_name,category,unit_price_inr,stock_quantity,supplier,lead_time_days
+SP-101,Marine Oil Filter,Engine,4500,35,BlueWave Marine,4
+SP-102,Fuel Injector Nozzle,Engine,12500,12,OceanParts India,7
+SP-103,Sea Water Pump,Cooling,28500,8,BlueWave Marine,10
+SP-104,Navigation Light LED,Electrical,6800,24,HarborTech Supplies,5
+SP-105,Emergency Bilge Pump,Safety,42000,6,OceanParts India,12
+SP-106,Engine Temperature Sensor,Electrical,8500,18,HarborTech Supplies,6
+SP-107,Hydraulic Hose Kit,Hydraulics,15500,10,BlueWave Marine,8
+SP-108,Fire Detection Sensor,Safety,9800,20,HarborTech Supplies,5
+SP-109,Marine Battery 200Ah,Electrical,32000,7,OceanParts India,9
+SP-110,Propeller Shaft Seal,Propulsion,18500,5,BlueWave Marine,14

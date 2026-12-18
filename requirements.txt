@@ -1,0 +1,7 @@
+groq
+python-dotenv
+pypdf
+pandas
+scikit-learn
+requests
+gradio

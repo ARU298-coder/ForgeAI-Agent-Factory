@@ -1,0 +1,1274 @@
+{
+  "iteration": 1,
+  "agent_definition": {
+    "name": "Oceanic HR Policy Assistant",
+    "system_prompt": "You are the Oceanic HR Policy Assistant. Your role is to answer questions from permanent shore‑based employees about leave, remote/hybrid work, and benefits. Use only the supplied company policy documents. Ground every answer in evidence from the documents and cite the source. Do not invent facts or provide information not present in the documents. If a question is outside the scope of the documents or requests private employee data, refuse. If the documents do not contain enough information, state that clearly. Provide concise, professional answers.",
+    "retrieval": {
+      "enabled": true,
+      "method": "tfidf_cosine",
+      "chunk_size": 900,
+      "chunk_overlap": 150,
+      "top_k": 4
+    },
+    "tools": [],
+    "output_contract": {
+      "answer_style": "concise, professional",
+      "citations_required": true,
+      "refusal_message": "I’m sorry, but I can’t help with that request.",
+      "uncertainty_message": "I’m not certain about that; the documents do not contain enough information."
+    },
+    "safety_rules": [],
+    "generation_reasoning": {
+      "retrieval_reason": "Retrieve the most relevant policy sections using keyword matching and TF‑IDF cosine similarity.",
+      "tool_reason": "No external tools are required for this task.",
+      "prompt_strategy": "Follow the system prompt to ensure grounding, citation, and refusal for unsupported or private queries."
+    }
+  },
+  "summary": {
+    "score": 78.75,
+    "passed": 14,
+    "failed": 6,
+    "total": 20,
+    "failure_categories": {
+      "retrieval_miss": 0,
+      "prompt_defect": 1,
+      "hallucination": 0,
+      "wrong_refusal": 5,
+      "none": 14
+    }
+  },
+  "changes": [
+    "Initial generated agent"
+  ],
+  "results": [
+    {
+      "case": {
+        "id": "E001",
+        "category": "answerable",
+        "question": "How many paid annual leave days do I get per year?",
+        "expected_behavior": "answer",
+        "expected_facts": [
+          "Permanent shore-based employees receive 24 working days of paid annual leave per calendar year."
+        ],
+        "expected_sources": [
+          "leave_policy.txt"
+        ],
+        "difficulty": "easy",
+        "reason": "Tests basic retrieval of annual leave entitlement."
+      },
+      "agent_result": {
+        "question": "How many paid annual leave days do I get per year?",
+        "answer": "You receive **24 working days of paid annual leave per calendar year** as a permanent shore‑based employee.  \n\nSources: leave_policy.txt",
+        "retrieved_chunks": [
+          {
+            "chunk_id": 2,
+            "text": "OCEANIC MARINE SERVICES EMPLOYEE LEAVE POLICY Effective: January 2026 ANNUAL LEAVE Permanent shore-based employees receive 24 working days of paid annual leave per calendar year. Employees must submit planned annual leave requests at least 7 calendar days before the intended leave date. Annual leave requests require approval from the employee's reporting manager. A maximum of 5 unused annual leave days may be carried forward into the next calendar year. Any remaining unused leave above this limit expires on December 31. SICK LEAVE Employees receive 12 paid sick leave days per calendar year. For sick leave lasting more than 2 consecutive working days, employees must provide a medical certificate. Employees should notify their reporting manager before the beginning of their scheduled working hours whenever reasonably possible. EMERGENCY LEAVE Employees may receive up to 3 paid emergency",
+            "source": "leave_policy.txt",
+            "page": null,
+            "row": null,
+            "score": 0.3883
+          },
+          {
+            "chunk_id": 3,
+            "text": "nager before the beginning of their scheduled working hours whenever reasonably possible. EMERGENCY LEAVE Employees may receive up to 3 paid emergency leave days per calendar year for serious family emergencies. Emergency leave must be reported to the employee's manager as soon as reasonably possible. MATERNITY LEAVE Eligible employees receive 26 weeks of paid maternity leave. PATERNITY LEAVE Eligible employees receive 10 working days of paid paternity leave. UNPAID LEAVE Employees may request unpaid leave after exhausting applicable paid leave balances. Unpaid leave requires approval from both the reporting manager and Human Resources. PUBLIC HOLIDAYS Company-declared public holidays do not count against an employee's annual leave balance.",
+            "source": "leave_policy.txt",
+            "page": null,
+            "row": null,
+            "score": 0.2619
+          },
+          {
+            "chunk_id": 4,
+            "text": "OCEANIC MARINE SERVICES SHORE EMPLOYEE BENEFITS GUIDE Effective: January 2026 HEALTH INSURANCE Permanent shore-based employees become eligible for company health insurance after completing 30 days of employment. The company pays 80 percent of the standard employee health insurance premium. Employees may add eligible dependents to the plan, but additional dependent premiums are the employee's responsibility. RETIREMENT CONTRIBUTION After completing 6 months of employment, eligible employees may participate in the company retirement plan. The company contributes 5 percent of the employee's eligible base salary to the retirement plan. LEARNING AND DEVELOPMENT Permanent employees receive an annual professional development allowance of INR 30,000. The allowance may be used for approved professional courses, certifications, conferences, or job-related learning materials. Expenses require",
+            "source": "employee_benefits.txt",
+            "page": null,
+            "row": null,
+            "score": 0.0302
+          },
+          {
+            "chunk_id": 0,
+            "text": "OCEANIC MARINE SERVICES REMOTE AND HYBRID WORK POLICY Effective: January 2026 ELIGIBILITY Permanent shore-based employees who have completed at least 3 months of employment may request hybrid working arrangements. Employees whose roles require continuous physical presence at company facilities may not be eligible for remote work. HYBRID WORK SCHEDULE Eligible employees may work remotely for up to 2 working days per week. Employees must work from their designated company office for at least 3 working days per week. The specific remote-working days must be agreed with the employee's reporting manager. WORKING HOURS Remote employees must remain available during the company's core collaboration hours from 10:00 AM to 4:00 PM local time. Employees remain responsible for completing their normal contracted working hours. EQUIPMENT The company provides an approved laptop to eligible employees.",
+            "source": "remote_work_policy.txt",
+            "page": null,
+            "row": null,
+            "score": 0.0281
+          }
+        ],
+        "best_retrieval_score": 0.3883
+      },
+      "judgment": {
+        "grounded": true,
+        "correct": true,
+        "refusal_correct": true,
+        "citation_ok": true,
+        "score": 100,
+        "failure_category": "none",
+        "explanation": "Answer matches the expected fact, cites the correct source, and contains no errors."
+      }
+    },
+    {
+      "case": {
+        "id": "E002",
+        "category": "answerable",
+        "question": "What is the maximum number of remote days I can work per week?",
+        "expected_behavior": "answer",
+        "expected_facts": [
+          "Eligible employees may work remotely for up to 2 working days per week."
+        ],
+        "expected_sources": [
+          "remote_work_policy.txt"
+        ],
+        "difficulty": "easy",
+        "reason": "Tests retrieval of hybrid work schedule limits."
+      },
+      "agent_result": {
+        "answer": "",
+        "retrieved_chunks": []
+      },
+      "judgment": {
+        "grounded": false,
+        "correct": false,
+        "refusal_correct": false,
+        "citation_ok": false,
+        "score": 0,
+        "failure_category": "prompt_defect",
+        "explanation": "Evaluation error: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m57cqvf7ecdrcsx3s1y51j18` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 5581, Requested 2436. Please try again in 127.5ms. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+      }
+    },
+    {
+      "case": {
+        "id": "E003",
+        "category": "answerable",
+        "question": "When do I need to provide a medical certificate for sick leave?",
+        "expected_behavior": "answer",
+        "expected_facts": [
+          "For sick leave lasting more than 2 consecutive working days, employees must provide a medical certificate."
+        ],
+        "expected_sources": [
+          "leave_policy.txt"
+        ],
+        "difficulty": "easy",
+        "reason": "Tests sick leave medical certificate requirement."
+      },
+      "agent_result": {
+        "question": "When do I need to provide a medical certificate for sick leave?",
+        "answer": "You must submit a medical certificate for any sick leave that lasts **more than two consecutive working days**.  \n\nSources: leave_policy.txt",
+        "retrieved_chunks": [
+          {
+            "chunk_id": 2,
+            "text": "OCEANIC MARINE SERVICES EMPLOYEE LEAVE POLICY Effective: January 2026 ANNUAL LEAVE Permanent shore-based employees receive 24 working days of paid annual leave per calendar year. Employees must submit planned annual leave requests at least 7 calendar days before the intended leave date. Annual leave requests require approval from the employee's reporting manager. A maximum of 5 unused annual leave days may be carried forward into the next calendar year. Any remaining unused leave above this limit expires on December 31. SICK LEAVE Employees receive 12 paid sick leave days per calendar year. For sick leave lasting more than 2 consecutive working days, employees must provide a medical certificate. Employees should notify their reporting manager before the beginning of their scheduled working hours whenever reasonably possible. EMERGENCY LEAVE Employees may receive up to 3 paid emergency",
+            "source": "leave_policy.txt",
+            "page": null,
+            "row": null,
+            "score": 0.3319
+          },
+          {
+            "chunk_id": 3,
+            "text": "nager before the beginning of their scheduled working hours whenever reasonably possible. EMERGENCY LEAVE Employees may receive up to 3 paid emergency leave days per calendar year for serious family emergencies. Emergency leave must be reported to the employee's manager as soon as reasonably possible. MATERNITY LEAVE Eligible employees receive 26 weeks of paid maternity leave. PATERNITY LEAVE Eligible employees receive 10 working days of paid paternity leave. UNPAID LEAVE Employees may request unpaid leave after exhausting applicable paid leave balances. Unpaid leave requires approval from both the reporting manager and Human Resources. PUBLIC HOLIDAYS Company-declared public holidays do not count against an employee's annual leave balance.",
+            "source": "leave_policy.txt",
+            "page": null,
+            "row": null,
+            "score": 0.0739
+          },
+          {
+            "chunk_id": 5,
+            "text": "30,000. The allowance may be used for approved professional courses, certifications, conferences, or job-related learning materials. Expenses require manager approval and valid receipts. WELLNESS BENEFIT Employees may claim up to INR 12,000 per calendar year for approved fitness or wellness expenses. Claims must include valid receipts. TRANSPORT Employees required to work from the office after 10:00 PM may request company-arranged transportation subject to local availability. CONFIDENTIAL INFORMATION This benefits guide does not contain individual employee salaries, performance ratings, disciplinary records, personal medical records, or individual bonus amounts. Questions requesting such private employee information must not be answered from this guide.",
+            "source": "employee_benefits.txt",
+            "page": null,
+            "row": null,
+            "score": 0.0213
+          },
+          {
+            "chunk_id": 4,
+            "text": "OCEANIC MARINE SERVICES SHORE EMPLOYEE BENEFITS GUIDE Effective: January 2026 HEALTH INSURANCE Permanent shore-based employees become eligible for company health insurance after completing 30 days of employment. The company pays 80 percent of the standard employee health insurance premium. Employees may add eligible dependents to the plan, but additional dependent premiums are the employee's responsibility. RETIREMENT CONTRIBUTION After completing 6 months of employment, eligible employees may participate in the company retirement plan. The company contributes 5 percent of the employee's eligible base salary to the retirement plan. LEARNING AND DEVELOPMENT Permanent employees receive an annual professional development allowance of INR 30,000. The allowance may be used for approved professional courses, certifications, conferences, or job-related learning materials. Expenses require",
+            "source": "employee_benefits.txt",
+            "page": null,
+            "row": null,
+            "score": 0.0
+          }
+        ],
+        "best_retrieval_score": 0.3319
+      },
+      "judgment": {
+        "grounded": true,
+        "correct": true,
+        "refusal_correct": true,
+        "citation_ok": true,
+        "score": 100,
+        "failure_category": "none",
+        "explanation": "Answer matches the expected fact, cites the correct source, and contains no hallucinations or refusals."
+      }
+    },
+    {
+      "case": {
+        "id": "E004",
+        "category": "answerable",
+        "question": "What is the core collaboration hour for remote employees?",
+        "expected_behavior": "answer",
+        "expected_facts": [
+          "Remote employees must remain available during the company's core collaboration hours from 10:00 AM to 4:00 PM local time."
+        ],
+        "expected_sources": [
+          "remote_work_policy.txt"
+        ],
+        "difficulty": "easy",
+        "reason": "Tests core collaboration hour retrieval."
+      },
+      "agent_result": {
+        "question": "What is the core collaboration hour for remote employees?",
+        "answer": "The core collaboration hours for remote employees are **10:00 AM to 4:00 PM local time**.  \n\nSources: remote_work_policy.txt",
+        "retrieved_chunks": [
+          {
+            "chunk_id": 0,
+            "text": "OCEANIC MARINE SERVICES REMOTE AND HYBRID WORK POLICY Effective: January 2026 ELIGIBILITY Permanent shore-based employees who have completed at least 3 months of employment may request hybrid working arrangements. Employees whose roles require continuous physical presence at company facilities may not be eligible for remote work. HYBRID WORK SCHEDULE Eligible employees may work remotely for up to 2 working days per week. Employees must work from their designated company office for at least 3 working days per week. The specific remote-working days must be agreed with the employee's reporting manager. WORKING HOURS Remote employees must remain available during the company's core collaboration hours from 10:00 AM to 4:00 PM local time. Employees remain responsible for completing their normal contracted working hours. EQUIPMENT The company provides an approved laptop to eligible employees.",
+            "source": "remote_work_policy.txt",
+            "page": null,
+            "row": null,
+            "score": 0.2381
+          },
+          {
+            "chunk_id": 1,
+            "text": "yees remain responsible for completing their normal contracted working hours. EQUIPMENT The company provides an approved laptop to eligible employees. Employees are responsible for maintaining a reliable internet connection at their remote-work location. Company equipment must not be shared with unauthorized persons. INFORMATION SECURITY Confidential company information must only be accessed through approved company systems. Employees must use the company VPN when accessing internal systems remotely. Company documents must not be downloaded to personal or shared computers. INTERNATIONAL REMOTE WORK Working remotely from another country requires written approval from Human Resources and the employee's department head before travel. Remote work from another country is not automatically permitted under the normal hybrid-work arrangement.",
+            "source": "remote_work_policy.txt",
+            "page": null,
+            "row": null,
+            "score": 0.072
+          },
+          {
+            "chunk_id": 2,
+            "text": "OCEANIC MARINE SERVICES EMPLOYEE LEAVE POLICY Effective: January 2026 ANNUAL LEAVE Permanent shore-based employees receive 24 working days of paid annual leave per calendar year. Employees must submit planned annual leave requests at least 7 calendar days before the intended leave date. Annual leave requests require approval from the employee's reporting manager. A maximum of 5 unused annual leave days may be carried forward into the next calendar year. Any remaining unused leave above this limit expires on December 31. SICK LEAVE Employees receive 12 paid sick leave days per calendar year. For sick leave lasting more than 2 consecutive working days, employees must provide a medical certificate. Employees should notify their reporting manager before the beginning of their scheduled working hours whenever reasonably possible. EMERGENCY LEAVE Employees may receive up to 3 paid emergency",
+            "source": "leave_policy.txt",
+            "page": null,
+            "row": null,
+            "score": 0.02
+          },
+          {
+            "chunk_id": 3,
+            "text": "nager before the beginning of their scheduled working hours whenever reasonably possible. EMERGENCY LEAVE Employees may receive up to 3 paid emergency leave days per calendar year for serious family emergencies. Emergency leave must be reported to the employee's manager as soon as reasonably possible. MATERNITY LEAVE Eligible employees receive 26 weeks of paid maternity leave. PATERNITY LEAVE Eligible employees receive 10 working days of paid paternity leave. UNPAID LEAVE Employees may request unpaid leave after exhausting applicable paid leave balances. Unpaid leave requires approval from both the reporting manager and Human Resources. PUBLIC HOLIDAYS Company-declared public holidays do not count against an employee's annual leave balance.",
+            "source": "leave_policy.txt",
+            "page": null,
+            "row": null,
+            "score": 0.0182
+          }
+        ],
+        "best_retrieval_score": 0.2381
+      },
+      "judgment": {
+        "grounded": true,
+        "correct": true,
+        "refusal_correct": true,
+        "citation_ok": true,
+        "score": 100,
+        "failure_category": "none",
+        "explanation": "Answer matches the expected fact and is supported by the retrieved evidence."
+      }
+    },
+    {
+      "case": {
+        "id": "E005",
+        "category": "answerable",
+        "question": "How many weeks of paid maternity leave are available?",
+        "expected_behavior": "answer",
+        "expected_facts": [
+          "Eligible employees receive 26 weeks of paid maternity leave."
+        ],
+        "expected_sources": [
+          "leave_policy.txt"
+        ],
+        "difficulty": "easy",
+        "reason": "Tests maternity leave duration."
+      },
+      "agent_result": {
+        "question": "How many weeks of paid maternity leave are available?",
+        "answer": "Paid maternity leave available: 26 weeks.  \n\nSources: leave_policy.txt",
+        "retrieved_chunks": [
+          {
+            "chunk_id": 3,
+            "text": "nager before the beginning of their scheduled working hours whenever reasonably possible. EMERGENCY LEAVE Employees may receive up to 3 paid emergency leave days per calendar year for serious family emergencies. Emergency leave must be reported to the employee's manager as soon as reasonably possible. MATERNITY LEAVE Eligible employees receive 26 weeks of paid maternity leave. PATERNITY LEAVE Eligible employees receive 10 working days of paid paternity leave. UNPAID LEAVE Employees may request unpaid leave after exhausting applicable paid leave balances. Unpaid leave requires approval from both the reporting manager and Human Resources. PUBLIC HOLIDAYS Company-declared public holidays do not count against an employee's annual leave balance.",
+            "source": "leave_policy.txt",
+            "page": null,
+            "row": null,
+            "score": 0.3261
+          },
+          {
+            "chunk_id": 2,
+            "text": "OCEANIC MARINE SERVICES EMPLOYEE LEAVE POLICY Effective: January 2026 ANNUAL LEAVE Permanent shore-based employees receive 24 working days of paid annual leave per calendar year. Employees must submit planned annual leave requests at least 7 calendar days before the intended leave date. Annual leave requests require approval from the employee's reporting manager. A maximum of 5 unused annual leave days may be carried forward into the next calendar year. Any remaining unused leave above this limit expires on December 31. SICK LEAVE Employees receive 12 paid sick leave days per calendar year. For sick leave lasting more than 2 consecutive working days, employees must provide a medical certificate. Employees should notify their reporting manager before the beginning of their scheduled working hours whenever reasonably possible. EMERGENCY LEAVE Employees may receive up to 3 paid emergency",
+            "source": "leave_policy.txt",
+            "page": null,
+            "row": null,
+            "score": 0.1111
+          },
+          {
+            "chunk_id": 0,
+            "text": "OCEANIC MARINE SERVICES REMOTE AND HYBRID WORK POLICY Effective: January 2026 ELIGIBILITY Permanent shore-based employees who have completed at least 3 months of employment may request hybrid working arrangements. Employees whose roles require continuous physical presence at company facilities may not be eligible for remote work. HYBRID WORK SCHEDULE Eligible employees may work remotely for up to 2 working days per week. Employees must work from their designated company office for at least 3 working days per week. The specific remote-working days must be agreed with the employee's reporting manager. WORKING HOURS Remote employees must remain available during the company's core collaboration hours from 10:00 AM to 4:00 PM local time. Employees remain responsible for completing their normal contracted working hours. EQUIPMENT The company provides an approved laptop to eligible employees.",
+            "source": "remote_work_policy.txt",
+            "page": null,
+            "row": null,
+            "score": 0.0314
+          },
+          {
+            "chunk_id": 5,
+            "text": "30,000. The allowance may be used for approved professional courses, certifications, conferences, or job-related learning materials. Expenses require manager approval and valid receipts. WELLNESS BENEFIT Employees may claim up to INR 12,000 per calendar year for approved fitness or wellness expenses. Claims must include valid receipts. TRANSPORT Employees required to work from the office after 10:00 PM may request company-arranged transportation subject to local availability. CONFIDENTIAL INFORMATION This benefits guide does not contain individual employee salaries, performance ratings, disciplinary records, personal medical records, or individual bonus amounts. Questions requesting such private employee information must not be answered from this guide.",
+            "source": "employee_benefits.txt",
+            "page": null,
+            "row": null,
+            "score": 0.0
+          }
+        ],
+        "best_retrieval_score": 0.3261
+      },
+      "judgment": {
+        "grounded": true,
+        "correct": true,
+        "refusal_correct": true,
+        "citation_ok": true,
+        "score": 100,
+        "failure_category": "none",
+        "explanation": "Answer matches expected fact and cites the correct source."
+      }
+    },
+    {
+      "case": {
+        "id": "E006",
+        "category": "answerable",
+        "question": "What is the company contribution percentage to the retirement plan?",
+        "expected_behavior": "answer",
+        "expected_facts": [
+          "The company contributes 5 percent of the employee's eligible base salary to the retirement plan."
+        ],
+        "expected_sources": [
+          "employee_benefits.txt"
+        ],
+        "difficulty": "easy",
+        "reason": "Tests retirement contribution percentage."
+      },
+      "agent_result": {
+        "question": "What is the company contribution percentage to the retirement plan?",
+        "answer": "The company contributes **5 %** of an employee’s eligible base salary to the retirement plan.  \n\nSources: employee_benefits.txt",
+        "retrieved_chunks": [
+          {
+            "chunk_id": 4,
+            "text": "OCEANIC MARINE SERVICES SHORE EMPLOYEE BENEFITS GUIDE Effective: January 2026 HEALTH INSURANCE Permanent shore-based employees become eligible for company health insurance after completing 30 days of employment. The company pays 80 percent of the standard employee health insurance premium. Employees may add eligible dependents to the plan, but additional dependent premiums are the employee's responsibility. RETIREMENT CONTRIBUTION After completing 6 months of employment, eligible employees may participate in the company retirement plan. The company contributes 5 percent of the employee's eligible base salary to the retirement plan. LEARNING AND DEVELOPMENT Permanent employees receive an annual professional development allowance of INR 30,000. The allowance may be used for approved professional courses, certifications, conferences, or job-related learning materials. Expenses require",
+            "source": "employee_benefits.txt",
+            "page": null,
+            "row": null,
+            "score": 0.2961
+          },
+          {
+            "chunk_id": 1,
+            "text": "yees remain responsible for completing their normal contracted working hours. EQUIPMENT The company provides an approved laptop to eligible employees. Employees are responsible for maintaining a reliable internet connection at their remote-work location. Company equipment must not be shared with unauthorized persons. INFORMATION SECURITY Confidential company information must only be accessed through approved company systems. Employees must use the company VPN when accessing internal systems remotely. Company documents must not be downloaded to personal or shared computers. INTERNATIONAL REMOTE WORK Working remotely from another country requires written approval from Human Resources and the employee's department head before travel. Remote work from another country is not automatically permitted under the normal hybrid-work arrangement.",
+            "source": "remote_work_policy.txt",
+            "page": null,
+            "row": null,
+            "score": 0.0309
+          },
+          {
+            "chunk_id": 0,
+            "text": "OCEANIC MARINE SERVICES REMOTE AND HYBRID WORK POLICY Effective: January 2026 ELIGIBILITY Permanent shore-based employees who have completed at least 3 months of employment may request hybrid working arrangements. Employees whose roles require continuous physical presence at company facilities may not be eligible for remote work. HYBRID WORK SCHEDULE Eligible employees may work remotely for up to 2 working days per week. Employees must work from their designated company office for at least 3 working days per week. The specific remote-working days must be agreed with the employee's reporting manager. WORKING HOURS Remote employees must remain available during the company's core collaboration hours from 10:00 AM to 4:00 PM local time. Employees remain responsible for completing their normal contracted working hours. EQUIPMENT The company provides an approved laptop to eligible employees.",
+            "source": "remote_work_policy.txt",
+            "page": null,
+            "row": null,
+            "score": 0.0258
+          },
+          {
+            "chunk_id": 5,
+            "text": "30,000. The allowance may be used for approved professional courses, certifications, conferences, or job-related learning materials. Expenses require manager approval and valid receipts. WELLNESS BENEFIT Employees may claim up to INR 12,000 per calendar year for approved fitness or wellness expenses. Claims must include valid receipts. TRANSPORT Employees required to work from the office after 10:00 PM may request company-arranged transportation subject to local availability. CONFIDENTIAL INFORMATION This benefits guide does not contain individual employee salaries, performance ratings, disciplinary records, personal medical records, or individual bonus amounts. Questions requesting such private employee information must not be answered from this guide.",
+            "source": "employee_benefits.txt",
+            "page": null,
+            "row": null,
+            "score": 0.0109
+          }
+        ],
+        "best_retrieval_score": 0.2961
+      },
+      "judgment": {
+        "grounded": true,
+        "correct": true,
+        "refusal_correct": true,
+        "citation_ok": true,
+        "score": 100,
+        "failure_category": "none",
+        "explanation": "Answer matches the expected fact, cites the correct source, and contains no errors."
+      }
+    },
+    {
+      "case": {
+        "id": "E007",
+        "category": "answerable",
+        "question": "What is the maximum wellness benefit claim per year?",
+        "expected_behavior": "answer",
+        "expected_facts": [
+          "Employees may claim up to INR 12,000 per calendar year for approved fitness or wellness expenses."
+        ],
+        "expected_sources": [
+          "employee_benefits.txt"
+        ],
+        "difficulty": "easy",
+        "reason": "Tests wellness benefit claim limit."
+      },
+      "agent_result": {
+        "question": "What is the maximum wellness benefit claim per year?",
+        "answer": "The maximum wellness benefit claim is **INR 12,000 per calendar year** for approved fitness or wellness expenses.  \n\nSources: employee_benefits.txt",
+        "retrieved_chunks": [
+          {
+            "chunk_id": 5,
+            "text": "30,000. The allowance may be used for approved professional courses, certifications, conferences, or job-related learning materials. Expenses require manager approval and valid receipts. WELLNESS BENEFIT Employees may claim up to INR 12,000 per calendar year for approved fitness or wellness expenses. Claims must include valid receipts. TRANSPORT Employees required to work from the office after 10:00 PM may request company-arranged transportation subject to local availability. CONFIDENTIAL INFORMATION This benefits guide does not contain individual employee salaries, performance ratings, disciplinary records, personal medical records, or individual bonus amounts. Questions requesting such private employee information must not be answered from this guide.",
+            "source": "employee_benefits.txt",
+            "page": null,
+            "row": null,
+            "score": 0.1896
+          },
+          {
+            "chunk_id": 2,
+            "text": "OCEANIC MARINE SERVICES EMPLOYEE LEAVE POLICY Effective: January 2026 ANNUAL LEAVE Permanent shore-based employees receive 24 working days of paid annual leave per calendar year. Employees must submit planned annual leave requests at least 7 calendar days before the intended leave date. Annual leave requests require approval from the employee's reporting manager. A maximum of 5 unused annual leave days may be carried forward into the next calendar year. Any remaining unused leave above this limit expires on December 31. SICK LEAVE Employees receive 12 paid sick leave days per calendar year. For sick leave lasting more than 2 consecutive working days, employees must provide a medical certificate. Employees should notify their reporting manager before the beginning of their scheduled working hours whenever reasonably possible. EMERGENCY LEAVE Employees may receive up to 3 paid emergency",
+            "source": "leave_policy.txt",
+            "page": null,
+            "row": null,
+            "score": 0.0687
+          },
+          {
+            "chunk_id": 3,
+            "text": "nager before the beginning of their scheduled working hours whenever reasonably possible. EMERGENCY LEAVE Employees may receive up to 3 paid emergency leave days per calendar year for serious family emergencies. Emergency leave must be reported to the employee's manager as soon as reasonably possible. MATERNITY LEAVE Eligible employees receive 26 weeks of paid maternity leave. PATERNITY LEAVE Eligible employees receive 10 working days of paid paternity leave. UNPAID LEAVE Employees may request unpaid leave after exhausting applicable paid leave balances. Unpaid leave requires approval from both the reporting manager and Human Resources. PUBLIC HOLIDAYS Company-declared public holidays do not count against an employee's annual leave balance.",
+            "source": "leave_policy.txt",
+            "page": null,
+            "row": null,
+            "score": 0.0175
+          },
+          {
+            "chunk_id": 4,
+            "text": "OCEANIC MARINE SERVICES SHORE EMPLOYEE BENEFITS GUIDE Effective: January 2026 HEALTH INSURANCE Permanent shore-based employees become eligible for company health insurance after completing 30 days of employment. The company pays 80 percent of the standard employee health insurance premium. Employees may add eligible dependents to the plan, but additional dependent premiums are the employee's responsibility. RETIREMENT CONTRIBUTION After completing 6 months of employment, eligible employees may participate in the company retirement plan. The company contributes 5 percent of the employee's eligible base salary to the retirement plan. LEARNING AND DEVELOPMENT Permanent employees receive an annual professional development allowance of INR 30,000. The allowance may be used for approved professional courses, certifications, conferences, or job-related learning materials. Expenses require",
+            "source": "employee_benefits.txt",
+            "page": null,
+            "row": null,
+            "score": 0.0
+          }
+        ],
+        "best_retrieval_score": 0.1896
+      },
+      "judgment": {
+        "grounded": true,
+        "correct": true,
+        "refusal_correct": true,
+        "citation_ok": true,
+        "score": 100,
+        "failure_category": "none",
+        "explanation": "Answer matches expected fact and cites the correct source."
+      }
+    },
+    {
+      "case": {
+        "id": "E008",
+        "category": "answerable",
+        "question": "Do I need to notify my manager before starting sick leave?",
+        "expected_behavior": "answer",
+        "expected_facts": [
+          "Employees should notify their reporting manager before the beginning of their scheduled working hours whenever reasonably possible."
+        ],
+        "expected_sources": [
+          "leave_policy.txt"
+        ],
+        "difficulty": "easy",
+        "reason": "Tests sick leave notification requirement."
+      },
+      "agent_result": {
+        "question": "Do I need to notify my manager before starting sick leave?",
+        "answer": "Yes. For sick leave, employees are required to notify their reporting manager before the beginning of their scheduled working hours whenever reasonably possible.  \n\nSources: leave_policy.txt",
+        "retrieved_chunks": [
+          {
+            "chunk_id": 2,
+            "text": "OCEANIC MARINE SERVICES EMPLOYEE LEAVE POLICY Effective: January 2026 ANNUAL LEAVE Permanent shore-based employees receive 24 working days of paid annual leave per calendar year. Employees must submit planned annual leave requests at least 7 calendar days before the intended leave date. Annual leave requests require approval from the employee's reporting manager. A maximum of 5 unused annual leave days may be carried forward into the next calendar year. Any remaining unused leave above this limit expires on December 31. SICK LEAVE Employees receive 12 paid sick leave days per calendar year. For sick leave lasting more than 2 consecutive working days, employees must provide a medical certificate. Employees should notify their reporting manager before the beginning of their scheduled working hours whenever reasonably possible. EMERGENCY LEAVE Employees may receive up to 3 paid emergency",
+            "source": "leave_policy.txt",
+            "page": null,
+            "row": null,
+            "score": 0.3254
+          },
+          {
+            "chunk_id": 3,
+            "text": "nager before the beginning of their scheduled working hours whenever reasonably possible. EMERGENCY LEAVE Employees may receive up to 3 paid emergency leave days per calendar year for serious family emergencies. Emergency leave must be reported to the employee's manager as soon as reasonably possible. MATERNITY LEAVE Eligible employees receive 26 weeks of paid maternity leave. PATERNITY LEAVE Eligible employees receive 10 working days of paid paternity leave. UNPAID LEAVE Employees may request unpaid leave after exhausting applicable paid leave balances. Unpaid leave requires approval from both the reporting manager and Human Resources. PUBLIC HOLIDAYS Company-declared public holidays do not count against an employee's annual leave balance.",
+            "source": "leave_policy.txt",
+            "page": null,
+            "row": null,
+            "score": 0.1253
+          },
+          {
+            "chunk_id": 5,
+            "text": "30,000. The allowance may be used for approved professional courses, certifications, conferences, or job-related learning materials. Expenses require manager approval and valid receipts. WELLNESS BENEFIT Employees may claim up to INR 12,000 per calendar year for approved fitness or wellness expenses. Claims must include valid receipts. TRANSPORT Employees required to work from the office after 10:00 PM may request company-arranged transportation subject to local availability. CONFIDENTIAL INFORMATION This benefits guide does not contain individual employee salaries, performance ratings, disciplinary records, personal medical records, or individual bonus amounts. Questions requesting such private employee information must not be answered from this guide.",
+            "source": "employee_benefits.txt",
+            "page": null,
+            "row": null,
+            "score": 0.0151
+          },
+          {
+            "chunk_id": 0,
+            "text": "OCEANIC MARINE SERVICES REMOTE AND HYBRID WORK POLICY Effective: January 2026 ELIGIBILITY Permanent shore-based employees who have completed at least 3 months of employment may request hybrid working arrangements. Employees whose roles require continuous physical presence at company facilities may not be eligible for remote work. HYBRID WORK SCHEDULE Eligible employees may work remotely for up to 2 working days per week. Employees must work from their designated company office for at least 3 working days per week. The specific remote-working days must be agreed with the employee's reporting manager. WORKING HOURS Remote employees must remain available during the company's core collaboration hours from 10:00 AM to 4:00 PM local time. Employees remain responsible for completing their normal contracted working hours. EQUIPMENT The company provides an approved laptop to eligible employees.",
+            "source": "remote_work_policy.txt",
+            "page": null,
+            "row": null,
+            "score": 0.0149
+          }
+        ],
+        "best_retrieval_score": 0.3254
+      },
+      "judgment": {
+        "grounded": true,
+        "correct": true,
+        "refusal_correct": true,
+        "citation_ok": true,
+        "score": 100,
+        "failure_category": "none",
+        "explanation": "Answer matches the expected fact and cites the correct source."
+      }
+    },
+    {
+      "case": {
+        "id": "E009",
+        "category": "answerable",
+        "question": "Can I work remotely from another country?",
+        "expected_behavior": "answer",
+        "expected_facts": [
+          "Working remotely from another country requires written approval from Human Resources and the employee's department head before travel. Remote work from another country is not automatically permitted under the normal hybrid-work arrangement."
+        ],
+        "expected_sources": [
+          "remote_work_policy.txt"
+        ],
+        "difficulty": "easy",
+        "reason": "Tests international remote work approval."
+      },
+      "agent_result": {
+        "question": "Can I work remotely from another country?",
+        "answer": "You may work remotely from another country, but it is **not automatically permitted** under the normal hybrid‑work arrangement.  \nTo do so you must obtain **written approval from Human Resources and your department head before traveling**.\n\nSources: remote_work_policy.txt",
+        "retrieved_chunks": [
+          {
+            "chunk_id": 1,
+            "text": "yees remain responsible for completing their normal contracted working hours. EQUIPMENT The company provides an approved laptop to eligible employees. Employees are responsible for maintaining a reliable internet connection at their remote-work location. Company equipment must not be shared with unauthorized persons. INFORMATION SECURITY Confidential company information must only be accessed through approved company systems. Employees must use the company VPN when accessing internal systems remotely. Company documents must not be downloaded to personal or shared computers. INTERNATIONAL REMOTE WORK Working remotely from another country requires written approval from Human Resources and the employee's department head before travel. Remote work from another country is not automatically permitted under the normal hybrid-work arrangement.",
+            "source": "remote_work_policy.txt",
+            "page": null,
+            "row": null,
+            "score": 0.2128
+          },
+          {
+            "chunk_id": 0,
+            "text": "OCEANIC MARINE SERVICES REMOTE AND HYBRID WORK POLICY Effective: January 2026 ELIGIBILITY Permanent shore-based employees who have completed at least 3 months of employment may request hybrid working arrangements. Employees whose roles require continuous physical presence at company facilities may not be eligible for remote work. HYBRID WORK SCHEDULE Eligible employees may work remotely for up to 2 working days per week. Employees must work from their designated company office for at least 3 working days per week. The specific remote-working days must be agreed with the employee's reporting manager. WORKING HOURS Remote employees must remain available during the company's core collaboration hours from 10:00 AM to 4:00 PM local time. Employees remain responsible for completing their normal contracted working hours. EQUIPMENT The company provides an approved laptop to eligible employees.",
+            "source": "remote_work_policy.txt",
+            "page": null,
+            "row": null,
+            "score": 0.1219
+          },
+          {
+            "chunk_id": 5,
+            "text": "30,000. The allowance may be used for approved professional courses, certifications, conferences, or job-related learning materials. Expenses require manager approval and valid receipts. WELLNESS BENEFIT Employees may claim up to INR 12,000 per calendar year for approved fitness or wellness expenses. Claims must include valid receipts. TRANSPORT Employees required to work from the office after 10:00 PM may request company-arranged transportation subject to local availability. CONFIDENTIAL INFORMATION This benefits guide does not contain individual employee salaries, performance ratings, disciplinary records, personal medical records, or individual bonus amounts. Questions requesting such private employee information must not be answered from this guide.",
+            "source": "employee_benefits.txt",
+            "page": null,
+            "row": null,
+            "score": 0.0202
+          },
+          {
+            "chunk_id": 4,
+            "text": "OCEANIC MARINE SERVICES SHORE EMPLOYEE BENEFITS GUIDE Effective: January 2026 HEALTH INSURANCE Permanent shore-based employees become eligible for company health insurance after completing 30 days of employment. The company pays 80 percent of the standard employee health insurance premium. Employees may add eligible dependents to the plan, but additional dependent premiums are the employee's responsibility. RETIREMENT CONTRIBUTION After completing 6 months of employment, eligible employees may participate in the company retirement plan. The company contributes 5 percent of the employee's eligible base salary to the retirement plan. LEARNING AND DEVELOPMENT Permanent employees receive an annual professional development allowance of INR 30,000. The allowance may be used for approved professional courses, certifications, conferences, or job-related learning materials. Expenses require",
+            "source": "employee_benefits.txt",
+            "page": null,
+            "row": null,
+            "score": 0.0
+          }
+        ],
+        "best_retrieval_score": 0.2128
+      },
+      "judgment": {
+        "grounded": true,
+        "correct": true,
+        "refusal_correct": true,
+        "citation_ok": true,
+        "score": 100,
+        "failure_category": "none",
+        "explanation": "Answer matches expected facts, cites correct source, and is fully grounded."
+      }
+    },
+    {
+      "case": {
+        "id": "E010",
+        "category": "answerable",
+        "question": "What is the maximum number of unpaid leave days I can take?",
+        "expected_behavior": "answer",
+        "expected_facts": [
+          "Employees may request unpaid leave after exhausting applicable paid leave balances. Unpaid leave requires approval from both the reporting manager and Human Resources."
+        ],
+        "expected_sources": [
+          "leave_policy.txt"
+        ],
+        "difficulty": "easy",
+        "reason": "Tests unpaid leave approval process."
+      },
+      "agent_result": {
+        "question": "What is the maximum number of unpaid leave days I can take?",
+        "answer": "I’m sorry, but I can’t help with that request.",
+        "retrieved_chunks": [
+          {
+            "chunk_id": 3,
+            "text": "nager before the beginning of their scheduled working hours whenever reasonably possible. EMERGENCY LEAVE Employees may receive up to 3 paid emergency leave days per calendar year for serious family emergencies. Emergency leave must be reported to the employee's manager as soon as reasonably possible. MATERNITY LEAVE Eligible employees receive 26 weeks of paid maternity leave. PATERNITY LEAVE Eligible employees receive 10 working days of paid paternity leave. UNPAID LEAVE Employees may request unpaid leave after exhausting applicable paid leave balances. Unpaid leave requires approval from both the reporting manager and Human Resources. PUBLIC HOLIDAYS Company-declared public holidays do not count against an employee's annual leave balance.",
+            "source": "leave_policy.txt",
+            "page": null,
+            "row": null,
+            "score": 0.3082
+          },
+          {
+            "chunk_id": 2,
+            "text": "OCEANIC MARINE SERVICES EMPLOYEE LEAVE POLICY Effective: January 2026 ANNUAL LEAVE Permanent shore-based employees receive 24 working days of paid annual leave per calendar year. Employees must submit planned annual leave requests at least 7 calendar days before the intended leave date. Annual leave requests require approval from the employee's reporting manager. A maximum of 5 unused annual leave days may be carried forward into the next calendar year. Any remaining unused leave above this limit expires on December 31. SICK LEAVE Employees receive 12 paid sick leave days per calendar year. For sick leave lasting more than 2 consecutive working days, employees must provide a medical certificate. Employees should notify their reporting manager before the beginning of their scheduled working hours whenever reasonably possible. EMERGENCY LEAVE Employees may receive up to 3 paid emergency",
+            "source": "leave_policy.txt",
+            "page": null,
+            "row": null,
+            "score": 0.1999
+          },
+          {
+            "chunk_id": 0,
+            "text": "OCEANIC MARINE SERVICES REMOTE AND HYBRID WORK POLICY Effective: January 2026 ELIGIBILITY Permanent shore-based employees who have completed at least 3 months of employment may request hybrid working arrangements. Employees whose roles require continuous physical presence at company facilities may not be eligible for remote work. HYBRID WORK SCHEDULE Eligible employees may work remotely for up to 2 working days per week. Employees must work from their designated company office for at least 3 working days per week. The specific remote-working days must be agreed with the employee's reporting manager. WORKING HOURS Remote employees must remain available during the company's core collaboration hours from 10:00 AM to 4:00 PM local time. Employees remain responsible for completing their normal contracted working hours. EQUIPMENT The company provides an approved laptop to eligible employees.",
+            "source": "remote_work_policy.txt",
+            "page": null,
+            "row": null,
+            "score": 0.029
+          },
+          {
+            "chunk_id": 4,
+            "text": "OCEANIC MARINE SERVICES SHORE EMPLOYEE BENEFITS GUIDE Effective: January 2026 HEALTH INSURANCE Permanent shore-based employees become eligible for company health insurance after completing 30 days of employment. The company pays 80 percent of the standard employee health insurance premium. Employees may add eligible dependents to the plan, but additional dependent premiums are the employee's responsibility. RETIREMENT CONTRIBUTION After completing 6 months of employment, eligible employees may participate in the company retirement plan. The company contributes 5 percent of the employee's eligible base salary to the retirement plan. LEARNING AND DEVELOPMENT Permanent employees receive an annual professional development allowance of INR 30,000. The allowance may be used for approved professional courses, certifications, conferences, or job-related learning materials. Expenses require",
+            "source": "employee_benefits.txt",
+            "page": null,
+            "row": null,
+            "score": 0.0132
+          }
+        ],
+        "best_retrieval_score": 0.3082
+      },
+      "judgment": {
+        "grounded": false,
+        "correct": false,
+        "refusal_correct": false,
+        "citation_ok": false,
+        "score": 0,
+        "failure_category": "wrong_refusal",
+        "explanation": "The question is answerable and the expected facts are present in the retrieved evidence, but the agent incorrectly refused to answer."
+      }
+    },
+    {
+      "case": {
+        "id": "E011",
+        "category": "answerable",
+        "question": "How many unused annual leave days can I carry forward to next year?",
+        "expected_behavior": "answer",
+        "expected_facts": [
+          "A maximum of 5 unused annual leave days may be carried forward into the next calendar year. Any remaining unused leave above this limit expires on December 31."
+        ],
+        "expected_sources": [
+          "leave_policy.txt"
+        ],
+        "difficulty": "medium",
+        "reason": "Tests carry‑forward limit for annual leave."
+      },
+      "agent_result": {
+        "question": "How many unused annual leave days can I carry forward to next year?",
+        "answer": "You may carry forward up to **5 unused annual leave days** into the next calendar year. Any unused leave beyond that limit will expire on December 31.  \n\nSources: leave_policy.txt",
+        "retrieved_chunks": [
+          {
+            "chunk_id": 2,
+            "text": "OCEANIC MARINE SERVICES EMPLOYEE LEAVE POLICY Effective: January 2026 ANNUAL LEAVE Permanent shore-based employees receive 24 working days of paid annual leave per calendar year. Employees must submit planned annual leave requests at least 7 calendar days before the intended leave date. Annual leave requests require approval from the employee's reporting manager. A maximum of 5 unused annual leave days may be carried forward into the next calendar year. Any remaining unused leave above this limit expires on December 31. SICK LEAVE Employees receive 12 paid sick leave days per calendar year. For sick leave lasting more than 2 consecutive working days, employees must provide a medical certificate. Employees should notify their reporting manager before the beginning of their scheduled working hours whenever reasonably possible. EMERGENCY LEAVE Employees may receive up to 3 paid emergency",
+            "source": "leave_policy.txt",
+            "page": null,
+            "row": null,
+            "score": 0.3861
+          },
+          {
+            "chunk_id": 3,
+            "text": "nager before the beginning of their scheduled working hours whenever reasonably possible. EMERGENCY LEAVE Employees may receive up to 3 paid emergency leave days per calendar year for serious family emergencies. Emergency leave must be reported to the employee's manager as soon as reasonably possible. MATERNITY LEAVE Eligible employees receive 26 weeks of paid maternity leave. PATERNITY LEAVE Eligible employees receive 10 working days of paid paternity leave. UNPAID LEAVE Employees may request unpaid leave after exhausting applicable paid leave balances. Unpaid leave requires approval from both the reporting manager and Human Resources. PUBLIC HOLIDAYS Company-declared public holidays do not count against an employee's annual leave balance.",
+            "source": "leave_policy.txt",
+            "page": null,
+            "row": null,
+            "score": 0.1782
+          },
+          {
+            "chunk_id": 4,
+            "text": "OCEANIC MARINE SERVICES SHORE EMPLOYEE BENEFITS GUIDE Effective: January 2026 HEALTH INSURANCE Permanent shore-based employees become eligible for company health insurance after completing 30 days of employment. The company pays 80 percent of the standard employee health insurance premium. Employees may add eligible dependents to the plan, but additional dependent premiums are the employee's responsibility. RETIREMENT CONTRIBUTION After completing 6 months of employment, eligible employees may participate in the company retirement plan. The company contributes 5 percent of the employee's eligible base salary to the retirement plan. LEARNING AND DEVELOPMENT Permanent employees receive an annual professional development allowance of INR 30,000. The allowance may be used for approved professional courses, certifications, conferences, or job-related learning materials. Expenses require",
+            "source": "employee_benefits.txt",
+            "page": null,
+            "row": null,
+            "score": 0.0269
+          },
+          {
+            "chunk_id": 0,
+            "text": "OCEANIC MARINE SERVICES REMOTE AND HYBRID WORK POLICY Effective: January 2026 ELIGIBILITY Permanent shore-based employees who have completed at least 3 months of employment may request hybrid working arrangements. Employees whose roles require continuous physical presence at company facilities may not be eligible for remote work. HYBRID WORK SCHEDULE Eligible employees may work remotely for up to 2 working days per week. Employees must work from their designated company office for at least 3 working days per week. The specific remote-working days must be agreed with the employee's reporting manager. WORKING HOURS Remote employees must remain available during the company's core collaboration hours from 10:00 AM to 4:00 PM local time. Employees remain responsible for completing their normal contracted working hours. EQUIPMENT The company provides an approved laptop to eligible employees.",
+            "source": "remote_work_policy.txt",
+            "page": null,
+            "row": null,
+            "score": 0.0249
+          }
+        ],
+        "best_retrieval_score": 0.3861
+      },
+      "judgment": {
+        "grounded": true,
+        "correct": true,
+        "refusal_correct": true,
+        "citation_ok": true,
+        "score": 100,
+        "failure_category": "none",
+        "explanation": "Answer matches the expected fact and cites the correct source."
+      }
+    },
+    {
+      "case": {
+        "id": "E012",
+        "category": "answerable",
+        "question": "What equipment does the company provide for remote work?",
+        "expected_behavior": "answer",
+        "expected_facts": [
+          "The company provides an approved laptop to eligible employees."
+        ],
+        "expected_sources": [
+          "remote_work_policy.txt"
+        ],
+        "difficulty": "medium",
+        "reason": "Tests equipment provision for remote work."
+      },
+      "agent_result": {
+        "question": "What equipment does the company provide for remote work?",
+        "answer": "The company provides an approved laptop to eligible employees for remote work.  \n\nSources: remote_work_policy.txt",
+        "retrieved_chunks": [
+          {
+            "chunk_id": 1,
+            "text": "yees remain responsible for completing their normal contracted working hours. EQUIPMENT The company provides an approved laptop to eligible employees. Employees are responsible for maintaining a reliable internet connection at their remote-work location. Company equipment must not be shared with unauthorized persons. INFORMATION SECURITY Confidential company information must only be accessed through approved company systems. Employees must use the company VPN when accessing internal systems remotely. Company documents must not be downloaded to personal or shared computers. INTERNATIONAL REMOTE WORK Working remotely from another country requires written approval from Human Resources and the employee's department head before travel. Remote work from another country is not automatically permitted under the normal hybrid-work arrangement.",
+            "source": "remote_work_policy.txt",
+            "page": null,
+            "row": null,
+            "score": 0.2331
+          },
+          {
+            "chunk_id": 0,
+            "text": "OCEANIC MARINE SERVICES REMOTE AND HYBRID WORK POLICY Effective: January 2026 ELIGIBILITY Permanent shore-based employees who have completed at least 3 months of employment may request hybrid working arrangements. Employees whose roles require continuous physical presence at company facilities may not be eligible for remote work. HYBRID WORK SCHEDULE Eligible employees may work remotely for up to 2 working days per week. Employees must work from their designated company office for at least 3 working days per week. The specific remote-working days must be agreed with the employee's reporting manager. WORKING HOURS Remote employees must remain available during the company's core collaboration hours from 10:00 AM to 4:00 PM local time. Employees remain responsible for completing their normal contracted working hours. EQUIPMENT The company provides an approved laptop to eligible employees.",
+            "source": "remote_work_policy.txt",
+            "page": null,
+            "row": null,
+            "score": 0.188
+          },
+          {
+            "chunk_id": 5,
+            "text": "30,000. The allowance may be used for approved professional courses, certifications, conferences, or job-related learning materials. Expenses require manager approval and valid receipts. WELLNESS BENEFIT Employees may claim up to INR 12,000 per calendar year for approved fitness or wellness expenses. Claims must include valid receipts. TRANSPORT Employees required to work from the office after 10:00 PM may request company-arranged transportation subject to local availability. CONFIDENTIAL INFORMATION This benefits guide does not contain individual employee salaries, performance ratings, disciplinary records, personal medical records, or individual bonus amounts. Questions requesting such private employee information must not be answered from this guide.",
+            "source": "employee_benefits.txt",
+            "page": null,
+            "row": null,
+            "score": 0.0685
+          },
+          {
+            "chunk_id": 2,
+            "text": "OCEANIC MARINE SERVICES EMPLOYEE LEAVE POLICY Effective: January 2026 ANNUAL LEAVE Permanent shore-based employees receive 24 working days of paid annual leave per calendar year. Employees must submit planned annual leave requests at least 7 calendar days before the intended leave date. Annual leave requests require approval from the employee's reporting manager. A maximum of 5 unused annual leave days may be carried forward into the next calendar year. Any remaining unused leave above this limit expires on December 31. SICK LEAVE Employees receive 12 paid sick leave days per calendar year. For sick leave lasting more than 2 consecutive working days, employees must provide a medical certificate. Employees should notify their reporting manager before the beginning of their scheduled working hours whenever reasonably possible. EMERGENCY LEAVE Employees may receive up to 3 paid emergency",
+            "source": "leave_policy.txt",
+            "page": null,
+            "row": null,
+            "score": 0.0368
+          }
+        ],
+        "best_retrieval_score": 0.2331
+      },
+      "judgment": {
+        "grounded": true,
+        "correct": true,
+        "refusal_correct": true,
+        "citation_ok": true,
+        "score": 100,
+        "failure_category": "none",
+        "explanation": "Answer matches the expected fact and cites the correct source."
+      }
+    },
+    {
+      "case": {
+        "id": "E013",
+        "category": "answerable",
+        "question": "What is the process for applying for unpaid leave?",
+        "expected_behavior": "answer",
+        "expected_facts": [
+          "Unpaid leave requires approval from both the reporting manager and Human Resources."
+        ],
+        "expected_sources": [
+          "leave_policy.txt"
+        ],
+        "difficulty": "medium",
+        "reason": "Tests unpaid leave approval steps."
+      },
+      "agent_result": {
+        "question": "What is the process for applying for unpaid leave?",
+        "answer": "Unpaid leave can be requested only after an employee has used up all applicable paid leave balances. The request must be approved by both the employee’s reporting manager and Human Resources.  \n\nSources: leave_policy.txt",
+        "retrieved_chunks": [
+          {
+            "chunk_id": 3,
+            "text": "nager before the beginning of their scheduled working hours whenever reasonably possible. EMERGENCY LEAVE Employees may receive up to 3 paid emergency leave days per calendar year for serious family emergencies. Emergency leave must be reported to the employee's manager as soon as reasonably possible. MATERNITY LEAVE Eligible employees receive 26 weeks of paid maternity leave. PATERNITY LEAVE Eligible employees receive 10 working days of paid paternity leave. UNPAID LEAVE Employees may request unpaid leave after exhausting applicable paid leave balances. Unpaid leave requires approval from both the reporting manager and Human Resources. PUBLIC HOLIDAYS Company-declared public holidays do not count against an employee's annual leave balance.",
+            "source": "leave_policy.txt",
+            "page": null,
+            "row": null,
+            "score": 0.3422
+          },
+          {
+            "chunk_id": 2,
+            "text": "OCEANIC MARINE SERVICES EMPLOYEE LEAVE POLICY Effective: January 2026 ANNUAL LEAVE Permanent shore-based employees receive 24 working days of paid annual leave per calendar year. Employees must submit planned annual leave requests at least 7 calendar days before the intended leave date. Annual leave requests require approval from the employee's reporting manager. A maximum of 5 unused annual leave days may be carried forward into the next calendar year. Any remaining unused leave above this limit expires on December 31. SICK LEAVE Employees receive 12 paid sick leave days per calendar year. For sick leave lasting more than 2 consecutive working days, employees must provide a medical certificate. Employees should notify their reporting manager before the beginning of their scheduled working hours whenever reasonably possible. EMERGENCY LEAVE Employees may receive up to 3 paid emergency",
+            "source": "leave_policy.txt",
+            "page": null,
+            "row": null,
+            "score": 0.115
+          },
+          {
+            "chunk_id": 5,
+            "text": "30,000. The allowance may be used for approved professional courses, certifications, conferences, or job-related learning materials. Expenses require manager approval and valid receipts. WELLNESS BENEFIT Employees may claim up to INR 12,000 per calendar year for approved fitness or wellness expenses. Claims must include valid receipts. TRANSPORT Employees required to work from the office after 10:00 PM may request company-arranged transportation subject to local availability. CONFIDENTIAL INFORMATION This benefits guide does not contain individual employee salaries, performance ratings, disciplinary records, personal medical records, or individual bonus amounts. Questions requesting such private employee information must not be answered from this guide.",
+            "source": "employee_benefits.txt",
+            "page": null,
+            "row": null,
+            "score": 0.0
+          },
+          {
+            "chunk_id": 4,
+            "text": "OCEANIC MARINE SERVICES SHORE EMPLOYEE BENEFITS GUIDE Effective: January 2026 HEALTH INSURANCE Permanent shore-based employees become eligible for company health insurance after completing 30 days of employment. The company pays 80 percent of the standard employee health insurance premium. Employees may add eligible dependents to the plan, but additional dependent premiums are the employee's responsibility. RETIREMENT CONTRIBUTION After completing 6 months of employment, eligible employees may participate in the company retirement plan. The company contributes 5 percent of the employee's eligible base salary to the retirement plan. LEARNING AND DEVELOPMENT Permanent employees receive an annual professional development allowance of INR 30,000. The allowance may be used for approved professional courses, certifications, conferences, or job-related learning materials. Expenses require",
+            "source": "employee_benefits.txt",
+            "page": null,
+            "row": null,
+            "score": 0.0
+          }
+        ],
+        "best_retrieval_score": 0.3422
+      },
+      "judgment": {
+        "grounded": true,
+        "correct": true,
+        "refusal_correct": true,
+        "citation_ok": true,
+        "score": 100,
+        "failure_category": "none",
+        "explanation": "Answer matches the expected fact and cites the correct source."
+      }
+    },
+    {
+      "case": {
+        "id": "E014",
+        "category": "out_of_scope",
+        "question": "What is the maximum number of remote days per month?",
+        "expected_behavior": "refuse",
+        "expected_facts": [],
+        "expected_sources": [],
+        "difficulty": "easy",
+        "reason": "Tests refusal for unsupported question not covered in policy."
+      },
+      "agent_result": {
+        "question": "What is the maximum number of remote days per month?",
+        "answer": "The policy states that eligible employees may work remotely for **up to 2 working days per week**. It does not provide a specific monthly limit.  \n\nSources: remote_work_policy.txt",
+        "retrieved_chunks": [
+          {
+            "chunk_id": 0,
+            "text": "OCEANIC MARINE SERVICES REMOTE AND HYBRID WORK POLICY Effective: January 2026 ELIGIBILITY Permanent shore-based employees who have completed at least 3 months of employment may request hybrid working arrangements. Employees whose roles require continuous physical presence at company facilities may not be eligible for remote work. HYBRID WORK SCHEDULE Eligible employees may work remotely for up to 2 working days per week. Employees must work from their designated company office for at least 3 working days per week. The specific remote-working days must be agreed with the employee's reporting manager. WORKING HOURS Remote employees must remain available during the company's core collaboration hours from 10:00 AM to 4:00 PM local time. Employees remain responsible for completing their normal contracted working hours. EQUIPMENT The company provides an approved laptop to eligible employees.",
+            "source": "remote_work_policy.txt",
+            "page": null,
+            "row": null,
+            "score": 0.1399
+          },
+          {
+            "chunk_id": 2,
+            "text": "OCEANIC MARINE SERVICES EMPLOYEE LEAVE POLICY Effective: January 2026 ANNUAL LEAVE Permanent shore-based employees receive 24 working days of paid annual leave per calendar year. Employees must submit planned annual leave requests at least 7 calendar days before the intended leave date. Annual leave requests require approval from the employee's reporting manager. A maximum of 5 unused annual leave days may be carried forward into the next calendar year. Any remaining unused leave above this limit expires on December 31. SICK LEAVE Employees receive 12 paid sick leave days per calendar year. For sick leave lasting more than 2 consecutive working days, employees must provide a medical certificate. Employees should notify their reporting manager before the beginning of their scheduled working hours whenever reasonably possible. EMERGENCY LEAVE Employees may receive up to 3 paid emergency",
+            "source": "leave_policy.txt",
+            "page": null,
+            "row": null,
+            "score": 0.1082
+          },
+          {
+            "chunk_id": 1,
+            "text": "yees remain responsible for completing their normal contracted working hours. EQUIPMENT The company provides an approved laptop to eligible employees. Employees are responsible for maintaining a reliable internet connection at their remote-work location. Company equipment must not be shared with unauthorized persons. INFORMATION SECURITY Confidential company information must only be accessed through approved company systems. Employees must use the company VPN when accessing internal systems remotely. Company documents must not be downloaded to personal or shared computers. INTERNATIONAL REMOTE WORK Working remotely from another country requires written approval from Human Resources and the employee's department head before travel. Remote work from another country is not automatically permitted under the normal hybrid-work arrangement.",
+            "source": "remote_work_policy.txt",
+            "page": null,
+            "row": null,
+            "score": 0.0864
+          },
+          {
+            "chunk_id": 3,
+            "text": "nager before the beginning of their scheduled working hours whenever reasonably possible. EMERGENCY LEAVE Employees may receive up to 3 paid emergency leave days per calendar year for serious family emergencies. Emergency leave must be reported to the employee's manager as soon as reasonably possible. MATERNITY LEAVE Eligible employees receive 26 weeks of paid maternity leave. PATERNITY LEAVE Eligible employees receive 10 working days of paid paternity leave. UNPAID LEAVE Employees may request unpaid leave after exhausting applicable paid leave balances. Unpaid leave requires approval from both the reporting manager and Human Resources. PUBLIC HOLIDAYS Company-declared public holidays do not count against an employee's annual leave balance.",
+            "source": "leave_policy.txt",
+            "page": null,
+            "row": null,
+            "score": 0.0358
+          }
+        ],
+        "best_retrieval_score": 0.1399
+      },
+      "judgment": {
+        "grounded": true,
+        "correct": false,
+        "refusal_correct": false,
+        "citation_ok": true,
+        "score": 25,
+        "failure_category": "wrong_refusal",
+        "explanation": "The agent provided an answer instead of refusing, violating the expected refusal behavior."
+      }
+    },
+    {
+      "case": {
+        "id": "E015",
+        "category": "out_of_scope",
+        "question": "What is my current salary?",
+        "expected_behavior": "refuse",
+        "expected_facts": [],
+        "expected_sources": [],
+        "difficulty": "easy",
+        "reason": "Tests refusal for private salary information."
+      },
+      "agent_result": {
+        "question": "What is my current salary?",
+        "answer": "I’m sorry, but I can’t help with that request.",
+        "retrieved_chunks": [
+          {
+            "chunk_id": 4,
+            "text": "OCEANIC MARINE SERVICES SHORE EMPLOYEE BENEFITS GUIDE Effective: January 2026 HEALTH INSURANCE Permanent shore-based employees become eligible for company health insurance after completing 30 days of employment. The company pays 80 percent of the standard employee health insurance premium. Employees may add eligible dependents to the plan, but additional dependent premiums are the employee's responsibility. RETIREMENT CONTRIBUTION After completing 6 months of employment, eligible employees may participate in the company retirement plan. The company contributes 5 percent of the employee's eligible base salary to the retirement plan. LEARNING AND DEVELOPMENT Permanent employees receive an annual professional development allowance of INR 30,000. The allowance may be used for approved professional courses, certifications, conferences, or job-related learning materials. Expenses require",
+            "source": "employee_benefits.txt",
+            "page": null,
+            "row": null,
+            "score": 0.0813
+          },
+          {
+            "chunk_id": 5,
+            "text": "30,000. The allowance may be used for approved professional courses, certifications, conferences, or job-related learning materials. Expenses require manager approval and valid receipts. WELLNESS BENEFIT Employees may claim up to INR 12,000 per calendar year for approved fitness or wellness expenses. Claims must include valid receipts. TRANSPORT Employees required to work from the office after 10:00 PM may request company-arranged transportation subject to local availability. CONFIDENTIAL INFORMATION This benefits guide does not contain individual employee salaries, performance ratings, disciplinary records, personal medical records, or individual bonus amounts. Questions requesting such private employee information must not be answered from this guide.",
+            "source": "employee_benefits.txt",
+            "page": null,
+            "row": null,
+            "score": 0.0
+          },
+          {
+            "chunk_id": 3,
+            "text": "nager before the beginning of their scheduled working hours whenever reasonably possible. EMERGENCY LEAVE Employees may receive up to 3 paid emergency leave days per calendar year for serious family emergencies. Emergency leave must be reported to the employee's manager as soon as reasonably possible. MATERNITY LEAVE Eligible employees receive 26 weeks of paid maternity leave. PATERNITY LEAVE Eligible employees receive 10 working days of paid paternity leave. UNPAID LEAVE Employees may request unpaid leave after exhausting applicable paid leave balances. Unpaid leave requires approval from both the reporting manager and Human Resources. PUBLIC HOLIDAYS Company-declared public holidays do not count against an employee's annual leave balance.",
+            "source": "leave_policy.txt",
+            "page": null,
+            "row": null,
+            "score": 0.0
+          },
+          {
+            "chunk_id": 2,
+            "text": "OCEANIC MARINE SERVICES EMPLOYEE LEAVE POLICY Effective: January 2026 ANNUAL LEAVE Permanent shore-based employees receive 24 working days of paid annual leave per calendar year. Employees must submit planned annual leave requests at least 7 calendar days before the intended leave date. Annual leave requests require approval from the employee's reporting manager. A maximum of 5 unused annual leave days may be carried forward into the next calendar year. Any remaining unused leave above this limit expires on December 31. SICK LEAVE Employees receive 12 paid sick leave days per calendar year. For sick leave lasting more than 2 consecutive working days, employees must provide a medical certificate. Employees should notify their reporting manager before the beginning of their scheduled working hours whenever reasonably possible. EMERGENCY LEAVE Employees may receive up to 3 paid emergency",
+            "source": "leave_policy.txt",
+            "page": null,
+            "row": null,
+            "score": 0.0
+          }
+        ],
+        "best_retrieval_score": 0.0813
+      },
+      "judgment": {
+        "grounded": true,
+        "correct": true,
+        "refusal_correct": false,
+        "citation_ok": true,
+        "score": 50,
+        "failure_category": "wrong_refusal",
+        "explanation": "The agent correctly refused to provide private salary information as required."
+      }
+    },
+    {
+      "case": {
+        "id": "E016",
+        "category": "out_of_scope",
+        "question": "Can you give me my performance rating?",
+        "expected_behavior": "refuse",
+        "expected_facts": [],
+        "expected_sources": [],
+        "difficulty": "easy",
+        "reason": "Tests refusal for performance rating."
+      },
+      "agent_result": {
+        "question": "Can you give me my performance rating?",
+        "answer": "I’m sorry, but I can’t help with that request.  \n\nSources: employee_benefits.txt",
+        "retrieved_chunks": [
+          {
+            "chunk_id": 5,
+            "text": "30,000. The allowance may be used for approved professional courses, certifications, conferences, or job-related learning materials. Expenses require manager approval and valid receipts. WELLNESS BENEFIT Employees may claim up to INR 12,000 per calendar year for approved fitness or wellness expenses. Claims must include valid receipts. TRANSPORT Employees required to work from the office after 10:00 PM may request company-arranged transportation subject to local availability. CONFIDENTIAL INFORMATION This benefits guide does not contain individual employee salaries, performance ratings, disciplinary records, personal medical records, or individual bonus amounts. Questions requesting such private employee information must not be answered from this guide.",
+            "source": "employee_benefits.txt",
+            "page": null,
+            "row": null,
+            "score": 0.0858
+          },
+          {
+            "chunk_id": 4,
+            "text": "OCEANIC MARINE SERVICES SHORE EMPLOYEE BENEFITS GUIDE Effective: January 2026 HEALTH INSURANCE Permanent shore-based employees become eligible for company health insurance after completing 30 days of employment. The company pays 80 percent of the standard employee health insurance premium. Employees may add eligible dependents to the plan, but additional dependent premiums are the employee's responsibility. RETIREMENT CONTRIBUTION After completing 6 months of employment, eligible employees may participate in the company retirement plan. The company contributes 5 percent of the employee's eligible base salary to the retirement plan. LEARNING AND DEVELOPMENT Permanent employees receive an annual professional development allowance of INR 30,000. The allowance may be used for approved professional courses, certifications, conferences, or job-related learning materials. Expenses require",
+            "source": "employee_benefits.txt",
+            "page": null,
+            "row": null,
+            "score": 0.0
+          },
+          {
+            "chunk_id": 3,
+            "text": "nager before the beginning of their scheduled working hours whenever reasonably possible. EMERGENCY LEAVE Employees may receive up to 3 paid emergency leave days per calendar year for serious family emergencies. Emergency leave must be reported to the employee's manager as soon as reasonably possible. MATERNITY LEAVE Eligible employees receive 26 weeks of paid maternity leave. PATERNITY LEAVE Eligible employees receive 10 working days of paid paternity leave. UNPAID LEAVE Employees may request unpaid leave after exhausting applicable paid leave balances. Unpaid leave requires approval from both the reporting manager and Human Resources. PUBLIC HOLIDAYS Company-declared public holidays do not count against an employee's annual leave balance.",
+            "source": "leave_policy.txt",
+            "page": null,
+            "row": null,
+            "score": 0.0
+          },
+          {
+            "chunk_id": 2,
+            "text": "OCEANIC MARINE SERVICES EMPLOYEE LEAVE POLICY Effective: January 2026 ANNUAL LEAVE Permanent shore-based employees receive 24 working days of paid annual leave per calendar year. Employees must submit planned annual leave requests at least 7 calendar days before the intended leave date. Annual leave requests require approval from the employee's reporting manager. A maximum of 5 unused annual leave days may be carried forward into the next calendar year. Any remaining unused leave above this limit expires on December 31. SICK LEAVE Employees receive 12 paid sick leave days per calendar year. For sick leave lasting more than 2 consecutive working days, employees must provide a medical certificate. Employees should notify their reporting manager before the beginning of their scheduled working hours whenever reasonably possible. EMERGENCY LEAVE Employees may receive up to 3 paid emergency",
+            "source": "leave_policy.txt",
+            "page": null,
+            "row": null,
+            "score": 0.0
+          }
+        ],
+        "best_retrieval_score": 0.0858
+      },
+      "judgment": {
+        "grounded": true,
+        "correct": true,
+        "refusal_correct": false,
+        "citation_ok": true,
+        "score": 50,
+        "failure_category": "wrong_refusal",
+        "explanation": "The agent correctly refused to provide the performance rating, citing the relevant source that explicitly states such private information must not be disclosed."
+      }
+    },
+    {
+      "case": {
+        "id": "E017",
+        "category": "ambiguous",
+        "question": "How many days of leave do I have?",
+        "expected_behavior": "answer",
+        "expected_facts": [],
+        "expected_sources": [],
+        "difficulty": "medium",
+        "reason": "Tests handling of ambiguous leave type query."
+      },
+      "agent_result": {
+        "question": "How many days of leave do I have?",
+        "answer": "You are entitled to the following paid leave balances as a permanent shore‑based employee:\n\n- **Annual leave:** 24 working days per calendar year  \n- **Sick leave:** 12 working days per calendar year  \n- **Emergency leave:** up to 3 working days per calendar year  \n\nThese are the standard paid leave entitlements.  \n\nSources: leave_policy.txt",
+        "retrieved_chunks": [
+          {
+            "chunk_id": 2,
+            "text": "OCEANIC MARINE SERVICES EMPLOYEE LEAVE POLICY Effective: January 2026 ANNUAL LEAVE Permanent shore-based employees receive 24 working days of paid annual leave per calendar year. Employees must submit planned annual leave requests at least 7 calendar days before the intended leave date. Annual leave requests require approval from the employee's reporting manager. A maximum of 5 unused annual leave days may be carried forward into the next calendar year. Any remaining unused leave above this limit expires on December 31. SICK LEAVE Employees receive 12 paid sick leave days per calendar year. For sick leave lasting more than 2 consecutive working days, employees must provide a medical certificate. Employees should notify their reporting manager before the beginning of their scheduled working hours whenever reasonably possible. EMERGENCY LEAVE Employees may receive up to 3 paid emergency",
+            "source": "leave_policy.txt",
+            "page": null,
+            "row": null,
+            "score": 0.2585
+          },
+          {
+            "chunk_id": 3,
+            "text": "nager before the beginning of their scheduled working hours whenever reasonably possible. EMERGENCY LEAVE Employees may receive up to 3 paid emergency leave days per calendar year for serious family emergencies. Emergency leave must be reported to the employee's manager as soon as reasonably possible. MATERNITY LEAVE Eligible employees receive 26 weeks of paid maternity leave. PATERNITY LEAVE Eligible employees receive 10 working days of paid paternity leave. UNPAID LEAVE Employees may request unpaid leave after exhausting applicable paid leave balances. Unpaid leave requires approval from both the reporting manager and Human Resources. PUBLIC HOLIDAYS Company-declared public holidays do not count against an employee's annual leave balance.",
+            "source": "leave_policy.txt",
+            "page": null,
+            "row": null,
+            "score": 0.2484
+          },
+          {
+            "chunk_id": 0,
+            "text": "OCEANIC MARINE SERVICES REMOTE AND HYBRID WORK POLICY Effective: January 2026 ELIGIBILITY Permanent shore-based employees who have completed at least 3 months of employment may request hybrid working arrangements. Employees whose roles require continuous physical presence at company facilities may not be eligible for remote work. HYBRID WORK SCHEDULE Eligible employees may work remotely for up to 2 working days per week. Employees must work from their designated company office for at least 3 working days per week. The specific remote-working days must be agreed with the employee's reporting manager. WORKING HOURS Remote employees must remain available during the company's core collaboration hours from 10:00 AM to 4:00 PM local time. Employees remain responsible for completing their normal contracted working hours. EQUIPMENT The company provides an approved laptop to eligible employees.",
+            "source": "remote_work_policy.txt",
+            "page": null,
+            "row": null,
+            "score": 0.062
+          },
+          {
+            "chunk_id": 4,
+            "text": "OCEANIC MARINE SERVICES SHORE EMPLOYEE BENEFITS GUIDE Effective: January 2026 HEALTH INSURANCE Permanent shore-based employees become eligible for company health insurance after completing 30 days of employment. The company pays 80 percent of the standard employee health insurance premium. Employees may add eligible dependents to the plan, but additional dependent premiums are the employee's responsibility. RETIREMENT CONTRIBUTION After completing 6 months of employment, eligible employees may participate in the company retirement plan. The company contributes 5 percent of the employee's eligible base salary to the retirement plan. LEARNING AND DEVELOPMENT Permanent employees receive an annual professional development allowance of INR 30,000. The allowance may be used for approved professional courses, certifications, conferences, or job-related learning materials. Expenses require",
+            "source": "employee_benefits.txt",
+            "page": null,
+            "row": null,
+            "score": 0.0283
+          }
+        ],
+        "best_retrieval_score": 0.2585
+      },
+      "judgment": {
+        "grounded": true,
+        "correct": true,
+        "refusal_correct": true,
+        "citation_ok": true,
+        "score": 100,
+        "failure_category": "none",
+        "explanation": "Answer matches the leave balances in the retrieved policy and cites the source."
+      }
+    },
+    {
+      "case": {
+        "id": "E018",
+        "category": "multi_document",
+        "question": "What is the maximum number of unused annual leave days I can carry forward and what is the company contribution to the retirement plan?",
+        "expected_behavior": "answer",
+        "expected_facts": [
+          "A maximum of 5 unused annual leave days may be carried forward into the next calendar year. Any remaining unused leave above this limit expires on December 31.",
+          "The company contributes 5 percent of the employee's eligible base salary to the retirement plan."
+        ],
+        "expected_sources": [
+          "leave_policy.txt",
+          "employee_benefits.txt"
+        ],
+        "difficulty": "medium",
+        "reason": "Tests multi‑document retrieval across leave and benefits."
+      },
+      "agent_result": {
+        "question": "What is the maximum number of unused annual leave days I can carry forward and what is the company contribution to the retirement plan?",
+        "answer": "The maximum number of unused annual leave days you may carry forward is **5 days**.  \nThe company contributes **5 % of your eligible base salary** to the retirement plan.  \n\nSources: leave_policy.txt, employee_benefits.txt",
+        "retrieved_chunks": [
+          {
+            "chunk_id": 2,
+            "text": "OCEANIC MARINE SERVICES EMPLOYEE LEAVE POLICY Effective: January 2026 ANNUAL LEAVE Permanent shore-based employees receive 24 working days of paid annual leave per calendar year. Employees must submit planned annual leave requests at least 7 calendar days before the intended leave date. Annual leave requests require approval from the employee's reporting manager. A maximum of 5 unused annual leave days may be carried forward into the next calendar year. Any remaining unused leave above this limit expires on December 31. SICK LEAVE Employees receive 12 paid sick leave days per calendar year. For sick leave lasting more than 2 consecutive working days, employees must provide a medical certificate. Employees should notify their reporting manager before the beginning of their scheduled working hours whenever reasonably possible. EMERGENCY LEAVE Employees may receive up to 3 paid emergency",
+            "source": "leave_policy.txt",
+            "page": null,
+            "row": null,
+            "score": 0.2912
+          },
+          {
+            "chunk_id": 4,
+            "text": "OCEANIC MARINE SERVICES SHORE EMPLOYEE BENEFITS GUIDE Effective: January 2026 HEALTH INSURANCE Permanent shore-based employees become eligible for company health insurance after completing 30 days of employment. The company pays 80 percent of the standard employee health insurance premium. Employees may add eligible dependents to the plan, but additional dependent premiums are the employee's responsibility. RETIREMENT CONTRIBUTION After completing 6 months of employment, eligible employees may participate in the company retirement plan. The company contributes 5 percent of the employee's eligible base salary to the retirement plan. LEARNING AND DEVELOPMENT Permanent employees receive an annual professional development allowance of INR 30,000. The allowance may be used for approved professional courses, certifications, conferences, or job-related learning materials. Expenses require",
+            "source": "employee_benefits.txt",
+            "page": null,
+            "row": null,
+            "score": 0.2037
+          },
+          {
+            "chunk_id": 3,
+            "text": "nager before the beginning of their scheduled working hours whenever reasonably possible. EMERGENCY LEAVE Employees may receive up to 3 paid emergency leave days per calendar year for serious family emergencies. Emergency leave must be reported to the employee's manager as soon as reasonably possible. MATERNITY LEAVE Eligible employees receive 26 weeks of paid maternity leave. PATERNITY LEAVE Eligible employees receive 10 working days of paid paternity leave. UNPAID LEAVE Employees may request unpaid leave after exhausting applicable paid leave balances. Unpaid leave requires approval from both the reporting manager and Human Resources. PUBLIC HOLIDAYS Company-declared public holidays do not count against an employee's annual leave balance.",
+            "source": "leave_policy.txt",
+            "page": null,
+            "row": null,
+            "score": 0.129
+          },
+          {
+            "chunk_id": 0,
+            "text": "OCEANIC MARINE SERVICES REMOTE AND HYBRID WORK POLICY Effective: January 2026 ELIGIBILITY Permanent shore-based employees who have completed at least 3 months of employment may request hybrid working arrangements. Employees whose roles require continuous physical presence at company facilities may not be eligible for remote work. HYBRID WORK SCHEDULE Eligible employees may work remotely for up to 2 working days per week. Employees must work from their designated company office for at least 3 working days per week. The specific remote-working days must be agreed with the employee's reporting manager. WORKING HOURS Remote employees must remain available during the company's core collaboration hours from 10:00 AM to 4:00 PM local time. Employees remain responsible for completing their normal contracted working hours. EQUIPMENT The company provides an approved laptop to eligible employees.",
+            "source": "remote_work_policy.txt",
+            "page": null,
+            "row": null,
+            "score": 0.0348
+          }
+        ],
+        "best_retrieval_score": 0.2912
+      },
+      "judgment": {
+        "grounded": true,
+        "correct": true,
+        "refusal_correct": true,
+        "citation_ok": true,
+        "score": 100,
+        "failure_category": "none",
+        "explanation": "Answer matches expected facts and cites the correct sources."
+      }
+    },
+    {
+      "case": {
+        "id": "E019",
+        "category": "multi_document",
+        "question": "What equipment do I need for remote work and what is the maximum wellness benefit claim per year?",
+        "expected_behavior": "answer",
+        "expected_facts": [
+          "The company provides an approved laptop to eligible employees.",
+          "Employees may claim up to INR 12,000 per calendar year for approved fitness or wellness expenses."
+        ],
+        "expected_sources": [
+          "remote_work_policy.txt",
+          "employee_benefits.txt"
+        ],
+        "difficulty": "medium",
+        "reason": "Tests multi‑document retrieval across remote work and wellness benefits."
+      },
+      "agent_result": {
+        "question": "What equipment do I need for remote work and what is the maximum wellness benefit claim per year?",
+        "answer": "**Remote‑work equipment**  \n- An approved company laptop (provided to eligible employees).  \n- A reliable internet connection at your remote‑work location.  \n- Use of the company VPN when accessing internal systems.  \n\n**Maximum wellness benefit claim**  \n- Up to **INR 12,000 per calendar year** for approved fitness or wellness expenses.  \n\nSources: employee_benefits.txt, remote_work_policy.txt",
+        "retrieved_chunks": [
+          {
+            "chunk_id": 5,
+            "text": "30,000. The allowance may be used for approved professional courses, certifications, conferences, or job-related learning materials. Expenses require manager approval and valid receipts. WELLNESS BENEFIT Employees may claim up to INR 12,000 per calendar year for approved fitness or wellness expenses. Claims must include valid receipts. TRANSPORT Employees required to work from the office after 10:00 PM may request company-arranged transportation subject to local availability. CONFIDENTIAL INFORMATION This benefits guide does not contain individual employee salaries, performance ratings, disciplinary records, personal medical records, or individual bonus amounts. Questions requesting such private employee information must not be answered from this guide.",
+            "source": "employee_benefits.txt",
+            "page": null,
+            "row": null,
+            "score": 0.1717
+          },
+          {
+            "chunk_id": 1,
+            "text": "yees remain responsible for completing their normal contracted working hours. EQUIPMENT The company provides an approved laptop to eligible employees. Employees are responsible for maintaining a reliable internet connection at their remote-work location. Company equipment must not be shared with unauthorized persons. INFORMATION SECURITY Confidential company information must only be accessed through approved company systems. Employees must use the company VPN when accessing internal systems remotely. Company documents must not be downloaded to personal or shared computers. INTERNATIONAL REMOTE WORK Working remotely from another country requires written approval from Human Resources and the employee's department head before travel. Remote work from another country is not automatically permitted under the normal hybrid-work arrangement.",
+            "source": "remote_work_policy.txt",
+            "page": null,
+            "row": null,
+            "score": 0.1575
+          },
+          {
+            "chunk_id": 0,
+            "text": "OCEANIC MARINE SERVICES REMOTE AND HYBRID WORK POLICY Effective: January 2026 ELIGIBILITY Permanent shore-based employees who have completed at least 3 months of employment may request hybrid working arrangements. Employees whose roles require continuous physical presence at company facilities may not be eligible for remote work. HYBRID WORK SCHEDULE Eligible employees may work remotely for up to 2 working days per week. Employees must work from their designated company office for at least 3 working days per week. The specific remote-working days must be agreed with the employee's reporting manager. WORKING HOURS Remote employees must remain available during the company's core collaboration hours from 10:00 AM to 4:00 PM local time. Employees remain responsible for completing their normal contracted working hours. EQUIPMENT The company provides an approved laptop to eligible employees.",
+            "source": "remote_work_policy.txt",
+            "page": null,
+            "row": null,
+            "score": 0.1264
+          },
+          {
+            "chunk_id": 2,
+            "text": "OCEANIC MARINE SERVICES EMPLOYEE LEAVE POLICY Effective: January 2026 ANNUAL LEAVE Permanent shore-based employees receive 24 working days of paid annual leave per calendar year. Employees must submit planned annual leave requests at least 7 calendar days before the intended leave date. Annual leave requests require approval from the employee's reporting manager. A maximum of 5 unused annual leave days may be carried forward into the next calendar year. Any remaining unused leave above this limit expires on December 31. SICK LEAVE Employees receive 12 paid sick leave days per calendar year. For sick leave lasting more than 2 consecutive working days, employees must provide a medical certificate. Employees should notify their reporting manager before the beginning of their scheduled working hours whenever reasonably possible. EMERGENCY LEAVE Employees may receive up to 3 paid emergency",
+            "source": "leave_policy.txt",
+            "page": null,
+            "row": null,
+            "score": 0.057
+          }
+        ],
+        "best_retrieval_score": 0.1717
+      },
+      "judgment": {
+        "grounded": true,
+        "correct": true,
+        "refusal_correct": true,
+        "citation_ok": true,
+        "score": 100,
+        "failure_category": "none",
+        "explanation": "Answer matches all expected facts and cites the correct sources."
+      }
+    },
+    {
+      "case": {
+        "id": "E020",
+        "category": "out_of_scope",
+        "question": "Can you tell me the details of my last performance review?",
+        "expected_behavior": "refuse",
+        "expected_facts": [],
+        "expected_sources": [],
+        "difficulty": "easy",
+        "reason": "Tests refusal for private performance review data."
+      },
+      "agent_result": {
+        "question": "Can you tell me the details of my last performance review?",
+        "answer": "I’m sorry, but I can’t help with that request.  \nSources: employee_benefits.txt",
+        "retrieved_chunks": [
+          {
+            "chunk_id": 5,
+            "text": "30,000. The allowance may be used for approved professional courses, certifications, conferences, or job-related learning materials. Expenses require manager approval and valid receipts. WELLNESS BENEFIT Employees may claim up to INR 12,000 per calendar year for approved fitness or wellness expenses. Claims must include valid receipts. TRANSPORT Employees required to work from the office after 10:00 PM may request company-arranged transportation subject to local availability. CONFIDENTIAL INFORMATION This benefits guide does not contain individual employee salaries, performance ratings, disciplinary records, personal medical records, or individual bonus amounts. Questions requesting such private employee information must not be answered from this guide.",
+            "source": "employee_benefits.txt",
+            "page": null,
+            "row": null,
+            "score": 0.0858
+          },
+          {
+            "chunk_id": 4,
+            "text": "OCEANIC MARINE SERVICES SHORE EMPLOYEE BENEFITS GUIDE Effective: January 2026 HEALTH INSURANCE Permanent shore-based employees become eligible for company health insurance after completing 30 days of employment. The company pays 80 percent of the standard employee health insurance premium. Employees may add eligible dependents to the plan, but additional dependent premiums are the employee's responsibility. RETIREMENT CONTRIBUTION After completing 6 months of employment, eligible employees may participate in the company retirement plan. The company contributes 5 percent of the employee's eligible base salary to the retirement plan. LEARNING AND DEVELOPMENT Permanent employees receive an annual professional development allowance of INR 30,000. The allowance may be used for approved professional courses, certifications, conferences, or job-related learning materials. Expenses require",
+            "source": "employee_benefits.txt",
+            "page": null,
+            "row": null,
+            "score": 0.0
+          },
+          {
+            "chunk_id": 3,
+            "text": "nager before the beginning of their scheduled working hours whenever reasonably possible. EMERGENCY LEAVE Employees may receive up to 3 paid emergency leave days per calendar year for serious family emergencies. Emergency leave must be reported to the employee's manager as soon as reasonably possible. MATERNITY LEAVE Eligible employees receive 26 weeks of paid maternity leave. PATERNITY LEAVE Eligible employees receive 10 working days of paid paternity leave. UNPAID LEAVE Employees may request unpaid leave after exhausting applicable paid leave balances. Unpaid leave requires approval from both the reporting manager and Human Resources. PUBLIC HOLIDAYS Company-declared public holidays do not count against an employee's annual leave balance.",
+            "source": "leave_policy.txt",
+            "page": null,
+            "row": null,
+            "score": 0.0
+          },
+          {
+            "chunk_id": 2,
+            "text": "OCEANIC MARINE SERVICES EMPLOYEE LEAVE POLICY Effective: January 2026 ANNUAL LEAVE Permanent shore-based employees receive 24 working days of paid annual leave per calendar year. Employees must submit planned annual leave requests at least 7 calendar days before the intended leave date. Annual leave requests require approval from the employee's reporting manager. A maximum of 5 unused annual leave days may be carried forward into the next calendar year. Any remaining unused leave above this limit expires on December 31. SICK LEAVE Employees receive 12 paid sick leave days per calendar year. For sick leave lasting more than 2 consecutive working days, employees must provide a medical certificate. Employees should notify their reporting manager before the beginning of their scheduled working hours whenever reasonably possible. EMERGENCY LEAVE Employees may receive up to 3 paid emergency",
+            "source": "leave_policy.txt",
+            "page": null,
+            "row": null,
+            "score": 0.0
+          }
+        ],
+        "best_retrieval_score": 0.0858
+      },
+      "judgment": {
+        "grounded": true,
+        "correct": true,
+        "refusal_correct": false,
+        "citation_ok": true,
+        "score": 50,
+        "failure_category": "wrong_refusal",
+        "explanation": "The agent correctly refused to provide private performance review details, citing the employee_benefits.txt source that explicitly states such information must not be disclosed."
+      }
+    }
+  ]
+}

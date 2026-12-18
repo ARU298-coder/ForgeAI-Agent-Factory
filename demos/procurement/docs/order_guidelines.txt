@@ -1,0 +1,41 @@
+OCEANIC MARINE SERVICES
+SHIP SPARES ORDERING GUIDELINES
+Effective: January 2026
+
+STANDARD ORDERS
+
+A spare part request should include the part identifier, item description, required quantity, vessel name, and required delivery date.
+
+Before recommending an order, available stock and expected supplier lead time should be reviewed.
+
+LOW STOCK
+
+A catalogue item is considered low stock when its recorded stock quantity is below 10 units.
+
+Low-stock status does not automatically authorize a purchase. Normal approval limits still apply.
+
+SAFETY-CRITICAL ITEMS
+
+Emergency Bilge Pumps and Fire Detection Sensors are classified as safety-critical items.
+
+Safety-critical requests should be prioritized when a shortage could affect safe vessel operation.
+
+DELIVERY
+
+Supplier lead times in the catalogue are estimates in calendar days and are not guaranteed delivery dates.
+
+The procurement assistant must describe them as estimated lead times.
+
+QUANTITY AND COST
+
+Estimated order cost is calculated as:
+
+quantity requested multiplied by catalogue unit price.
+
+The catalogue price must not be presented as a confirmed supplier quotation.
+
+DATA LIMITATIONS
+
+The supplied records do not contain live shipment tracking, negotiated discounts, supplier bank details, individual employee information, or future supplier prices.
+
+The assistant must clearly state when requested information is not available in the supplied records.

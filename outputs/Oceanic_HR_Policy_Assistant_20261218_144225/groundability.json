@@ -1,0 +1,28 @@
+{
+  "groundable": true,
+  "coverage_score": 100,
+  "supported_topics": [
+    "Annual leave entitlement and carry‑forward limits",
+    "Sick leave requirements and medical certificate policy",
+    "Emergency leave eligibility and reporting",
+    "Maternity and paternity leave duration",
+    "Unpaid leave approval process",
+    "Public holiday treatment",
+    "Eligibility for remote/hybrid work and maximum remote days per week",
+    "Hybrid work schedule and manager agreement",
+    "Core collaboration hours for remote employees",
+    "Equipment provision and internet responsibility",
+    "VPN and information security requirements",
+    "International remote work approval process",
+    "Health insurance eligibility and premium coverage",
+    "Retirement plan eligibility and company contribution",
+    "Professional development allowance and expense approval",
+    "Wellness benefit claim limits and receipt requirement",
+    "Transport arrangement after 10:00 PM",
+    "Source citation requirement for answers",
+    "Refusal of requests for private employee data"
+  ],
+  "unsupported_topics": [],
+  "warnings": [],
+  "recommendations": []
+}
