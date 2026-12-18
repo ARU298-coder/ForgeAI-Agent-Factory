@@ -1,0 +1,25 @@
+{
+  "groundable": true,
+  "coverage_score": 90,
+  "supported_topics": [
+    "Part lookup and detail retrieval",
+    "Catalogue price and stock availability reporting",
+    "Low‑stock detection (stock < 10 units)",
+    "Safety‑critical item identification",
+    "Estimated order cost calculation",
+    "Approval requirement explanation based on order value",
+    "Distinguishing catalogue prices from confirmed quotations",
+    "Refusal of unsupported requests",
+    "User‑friendly information presentation"
+  ],
+  "unsupported_topics": [
+    "Supplier lead time comparison across multiple suppliers for the same part (no catalogue data for equivalent items from different suppliers)"
+  ],
+  "warnings": [
+    "Lead time comparison cannot be performed because the catalogue contains only one supplier per part."
+  ],
+  "recommendations": [
+    "Add catalogue entries for equivalent parts from multiple approved suppliers to enable lead‑time comparison.",
+    "Include a dedicated safety‑critical flag in the catalogue to simplify identification."
+  ]
+}

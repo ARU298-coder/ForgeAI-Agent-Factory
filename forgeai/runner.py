@@ -149,7 +149,7 @@ RULES:
     def answer_batch(
         self,
         cases,
-        batch_size=5,
+        batch_size=4,
     ):
         """
         Answer evaluation questions in batches.

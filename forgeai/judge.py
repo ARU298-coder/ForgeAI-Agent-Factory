@@ -532,7 +532,7 @@ def run_evaluation(
     agent_results = (
         agent.answer_batch(
             eval_set,
-            batch_size=5,
+            batch_size=4,
         )
     )
 

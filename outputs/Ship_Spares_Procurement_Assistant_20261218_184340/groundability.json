@@ -1,0 +1,22 @@
+{
+  "groundable": true,
+  "coverage_score": 90,
+  "supported_topics": [
+    "Locate spare parts by part ID or name",
+    "Provide catalogue unit price and current stock quantity",
+    "Identify items with stock quantity below 10 as low‑stock",
+    "Identify safety‑critical items (Emergency Bilge Pump, Fire Detection Sensor)",
+    "Calculate estimated order cost (quantity × catalogue unit price)",
+    "Explain approval requirements based on order value thresholds",
+    "Differentiate catalogue price from confirmed quotations",
+    "Refuse unsupported or unsafe requests",
+    "State when requested information is unavailable in the supplied records"
+  ],
+  "unsupported_topics": [
+    "Compare supplier lead times across multiple suppliers for a requested part"
+  ],
+  "warnings": [],
+  "recommendations": [
+    "If future functionality requires comparing lead times across multiple suppliers, consider adding catalogue entries that list all approved suppliers for each part."
+  ]
+}
